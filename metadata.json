@@ -1,0 +1,6 @@
+{
+  "name": "Wayfare Travel",
+  "description": "A curated travel affiliate site powered by Travelpayouts with live flight, stay, tour, car, and eSIM search links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
