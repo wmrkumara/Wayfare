@@ -6,8 +6,14 @@ import type {
   PartnerProgram,
   TravelDeal,
 } from '../types';
+import heroAmalfiImg from '../assets/images/hero_amalfi_coast_1798029135406.jpg';
+import lisbonTramImg from '../assets/images/deal_lisbon_tram_1798029136159.jpg';
+import kyotoDawnImg from '../assets/images/deal_kyoto_bamboo_1798029135522.jpg';
+import reykjavikCoastImg from '../assets/images/deal_reykjavik_coast_1798029136169.jpg';
+import santoriniSuiteImg from '../assets/images/deal_santorini_suite_1798029137042.jpg';
+import swissAlpsImg from '../assets/images/deal_swiss_alps_1798029138340.jpg';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_amalfi_coast_1798029135406.jpg';
+export const HERO_IMAGE_URL = heroAmalfiImg;
 
 export const DEFAULT_AFFILIATE_CONFIG: AffiliateConfig = {
   marker: '622630',
@@ -111,7 +117,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'round trip',
     seasonWindow: 'Feb – May',
     durationLabel: '7–10 days flexible',
-    imageUrl: '/src/assets/images/deal_lisbon_tram_1798029136159.jpg',
+    imageUrl: lisbonTramImg,
     imageAlt: 'Sunlit Lisbon hillside streets and terracotta roofs overlooking the Tagus River',
     summary:
       'Off-peak spring departures into Lisbon pair mild coastal afternoons with shorter museum queues in Alfama and Baixa. Compare baggage-included options across carriers before booking.',
@@ -136,7 +142,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'per night',
     seasonWindow: 'Apr – Jun',
     durationLabel: '3–5 nights suggested',
-    imageUrl: '/src/assets/images/deal_santorini_suite_1798029137042.jpg',
+    imageUrl: santoriniSuiteImg,
     imageAlt: 'Minimalist whitewashed cliffside boutique terrace overlooking the blue Aegean Sea',
     summary:
       'Shoulder-season stays along the northern caldera offer sea-facing terraces and quiet morning light at substantially lower nightly rates than mid-July peaks.',
@@ -161,7 +167,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'per traveler',
     seasonWindow: 'Oct – Apr',
     durationLabel: '3 hours',
-    imageUrl: '/src/assets/images/deal_kyoto_bamboo_1798029135522.jpg',
+    imageUrl: kyotoDawnImg,
     imageAlt: 'Quiet wooden street in Kyoto Higashiyama at early morning dawn with maple trees',
     summary:
       'Start before tour buses arrive on the stone lanes of Ninenzaka and Sannenzaka. Led by a local architectural historian covering machiya joinery, temple gardens, and tea rituals.',
@@ -186,7 +192,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'per traveler',
     seasonWindow: 'May – Oct',
     durationLabel: 'Full day',
-    imageUrl: '/src/assets/images/deal_swiss_alps_1798029138340.jpg',
+    imageUrl: swissAlpsImg,
     imageAlt: 'Red alpine train crossing a stone railway viaduct over a forested Swiss valley',
     summary:
       'Cross dramatic stone viaducts and glacial passes departing Zurich or Chur with reserved panoramic seating and guided commentary on alpine rail engineering.',
@@ -211,7 +217,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'per day',
     seasonWindow: 'Year-round',
     durationLabel: '5–7 days recommended',
-    imageUrl: '/src/assets/images/deal_reykjavik_coast_1798029136169.jpg',
+    imageUrl: reykjavikCoastImg,
     imageAlt: 'Volcanic black sand coast and basalt sea stacks in Iceland at twilight',
     summary:
       'Trace waterfalls, basalt sea stacks, and black-sand beaches on your own schedule. Compare gravel protection, mileage caps, and winter tire policies in one view.',
@@ -236,7 +242,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     priceUnit: 'per vehicle',
     seasonWindow: 'Mar – Oct',
     durationLabel: '90 min scenic drive',
-    imageUrl: '/src/assets/images/hero_amalfi_coast_1798029135406.jpg',
+    imageUrl: heroAmalfiImg,
     imageAlt: 'Amalfi Coast terraced hillside villas overlooking the calm Adriatic blue sea',
     summary:
       'Skip crowded seasonal bus queues with a pre-assigned driver waiting at Naples Capodichino arrivals. Fixed pricing includes flight delay tracking and luggage assistance.',
@@ -260,7 +266,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     headline: 'Cliffside roads, quiet ferry crossings, and late-afternoon stone villages.',
     summary:
       'Base yourself in Praiano or Minori for calmer mornings, use regional ferries to avoid coastal traffic, and fly into Naples for the shortest overland transfer.',
-    imageUrl: '/src/assets/images/hero_amalfi_coast_1798029135406.jpg',
+    imageUrl: heroAmalfiImg,
     imageAlt: 'Aerial editorial view of the Amalfi Coast cliffs and calm blue sea at golden hour',
     featured: true,
     flightPath: 'https://www.aviasales.com/search/JFK1505NAP22051',
@@ -277,7 +283,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     headline: 'Wooden machiya quarters, moss temples, and calm morning walks.',
     summary:
       'Arrive via Kansai International and ride the Haruka Express straight into Kyoto Station. Early starts unlock Higashiyama before midday crowds.',
-    imageUrl: '/src/assets/images/deal_kyoto_bamboo_1798029135522.jpg',
+    imageUrl: kyotoDawnImg,
     imageAlt: 'Traditional wooden machiya lane in Kyoto Higashiyama at dawn',
     featured: false,
     flightPath: 'https://www.aviasales.com/search/JFK1011KIX20111',
@@ -294,7 +300,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     headline: 'Volcanic shorelines, geothermal lagoons, and wide coastal drives.',
     summary:
       'Pair a flexible AWD rental from Keflavik with a two-night stay near Vik to catch black-sand coastlines during quiet twilight hours.',
-    imageUrl: '/src/assets/images/deal_reykjavik_coast_1798029136169.jpg',
+    imageUrl: reykjavikCoastImg,
     imageAlt: 'Iceland volcanic black sand beach and sea stacks at twilight',
     featured: false,
     flightPath: 'https://www.aviasales.com/search/JFK0109KEF08091',

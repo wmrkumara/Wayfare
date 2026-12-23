@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Copy, ExternalLink, Search } from 'lucide-react';
+import {
+  ArrowRight,
+  BedDouble,
+  Car,
+  Check,
+  Compass,
+  Copy,
+  ExternalLink,
+  Plane,
+  Search,
+} from 'lucide-react';
 import type { AffiliateConfig, SearchDispatch, SearchTab } from '../types';
 import {
   AIRPORT_SUGGESTIONS,
@@ -14,11 +24,46 @@ interface HeroSearchProps {
   config: AffiliateConfig;
 }
 
-const SEARCH_TABS: { id: SearchTab; label: string }[] = [
-  { id: 'flights', label: 'Flights' },
-  { id: 'stays', label: 'Stays' },
-  { id: 'experiences', label: 'Experiences' },
-  { id: 'essentials', label: 'Cars & eSIM' },
+const SEARCH_TABS: {
+  id: SearchTab;
+  label: string;
+  Icon: typeof Plane;
+  iconBg: string;
+  iconColor: string;
+  activeBorder: string;
+}[] = [
+  {
+    id: 'flights',
+    label: 'Flights',
+    Icon: Plane,
+    iconBg: 'bg-sky-100',
+    iconColor: 'text-sky-600',
+    activeBorder: 'border-sky-600',
+  },
+  {
+    id: 'stays',
+    label: 'Stays',
+    Icon: BedDouble,
+    iconBg: 'bg-amber-100',
+    iconColor: 'text-amber-600',
+    activeBorder: 'border-amber-600',
+  },
+  {
+    id: 'experiences',
+    label: 'Experiences',
+    Icon: Compass,
+    iconBg: 'bg-emerald-100',
+    iconColor: 'text-emerald-600',
+    activeBorder: 'border-emerald-600',
+  },
+  {
+    id: 'essentials',
+    label: 'Cars & eSIM',
+    Icon: Car,
+    iconBg: 'bg-violet-100',
+    iconColor: 'text-violet-600',
+    activeBorder: 'border-violet-600',
+  },
 ];
 
 export function HeroSearch({ config }: HeroSearchProps) {
@@ -155,7 +200,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
               Plan thoughtful trips with direct partner fares.
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              Compare live flights, boutique stays, guided tours, car rentals, and local eSIMs from verified Travelpayouts partners in one quiet workspace.
+              Compare live flights, boutique stays, guided tours, car rentals, and local eSIMs from trusted travel partners in one quiet workspace.
             </p>
           </div>
 
@@ -163,10 +208,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
             <div
               role="tablist"
               aria-label="Search category"
-              className="flex items-center gap-1 px-4 pt-3 border-b border-slate-200 overflow-x-auto"
+              className="flex items-center gap-2 px-4 pt-3 border-b border-slate-200 overflow-x-auto"
             >
               {SEARCH_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
+                const Icon = tab.Icon;
                 return (
                   <button
                     key={tab.id}
@@ -178,13 +224,19 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       setDispatch(null);
                       setValidationError(null);
                     }}
-                    className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[42px] ${
+                    className={`group px-3.5 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[46px] ${
                       isActive
-                        ? 'border-cobalt text-cobalt'
+                        ? `${tab.activeBorder} text-slate-900`
                         : 'border-transparent text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    {tab.label}
+                    <span
+                      className={`w-7 h-7 rounded-md inline-flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${tab.iconBg} ${tab.iconColor}`}
+                      aria-hidden="true"
+                    >
+                      <Icon className="w-4 h-4 stroke-[2.2]" />
+                    </span>
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
@@ -335,7 +387,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       {dispatch.title}
                     </p>
                     <p className="text-xs text-slate-600 mt-0.5 tabular-nums">
-                      {dispatch.subtitle} · Tracked via {PARTNER_PROGRAMS[dispatch.primaryPartner].name} (marker {config.marker})
+                      {dispatch.subtitle} · Compare live rates on {PARTNER_PROGRAMS[dispatch.primaryPartner].name}
                     </p>
                   </div>
 
@@ -392,8 +444,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
             <p className="text-slate-600 mt-0.5">Flights, stays, tours, cars, transfers & eSIM</p>
           </div>
           <div>
-            <p className="font-semibold text-slate-900 tabular-nums font-mono">Marker {config.marker}</p>
-            <p className="text-slate-600 mt-0.5">Active on every outbound search link</p>
+            <p className="font-semibold text-slate-900">Direct Booking</p>
+            <p className="text-slate-600 mt-0.5">Reserve straight with trusted providers</p>
           </div>
           <div>
             <p className="font-semibold text-slate-900">Transparent Pricing</p>

@@ -1,4 +1,12 @@
-import { Bookmark, ExternalLink } from 'lucide-react';
+import {
+  BedDouble,
+  Bookmark,
+  Car,
+  Compass,
+  ExternalLink,
+  Plane,
+  Sparkles,
+} from 'lucide-react';
 import type { AffiliateConfig, DealCategory, TravelDeal } from '../types';
 import { buildTravelpayoutsUrl, PARTNER_PROGRAMS } from '../data/travelData';
 import { SafeImage } from './SafeImage';
@@ -13,12 +21,17 @@ interface DealsSectionProps {
   config: AffiliateConfig;
 }
 
-const FILTER_OPTIONS: { id: DealCategory | 'all'; label: string }[] = [
-  { id: 'all', label: 'All Deals' },
-  { id: 'flights', label: 'Flights' },
-  { id: 'stays', label: 'Stays' },
-  { id: 'experiences', label: 'Experiences' },
-  { id: 'essentials', label: 'Cars & Transfers' },
+const FILTER_OPTIONS: {
+  id: DealCategory | 'all';
+  label: string;
+  Icon: typeof Plane;
+  iconColor: string;
+}[] = [
+  { id: 'all', label: 'All Deals', Icon: Sparkles, iconColor: 'text-slate-600' },
+  { id: 'flights', label: 'Flights', Icon: Plane, iconColor: 'text-sky-600' },
+  { id: 'stays', label: 'Stays', Icon: BedDouble, iconColor: 'text-amber-600' },
+  { id: 'experiences', label: 'Experiences', Icon: Compass, iconColor: 'text-emerald-600' },
+  { id: 'essentials', label: 'Cars & Transfers', Icon: Car, iconColor: 'text-violet-600' },
 ];
 
 export function DealsSection({
@@ -55,18 +68,23 @@ export function DealsSection({
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = activeCategory === option.id;
+              const Icon = option.Icon;
               return (
                 <button
                   key={option.id}
                   type="button"
                   onClick={() => onCategoryChange(option.id)}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[38px] ${
+                  className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[38px] ${
                     isActive
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {option.label}
+                  <Icon
+                    className={`w-3.5 h-3.5 shrink-0 ${option.iconColor}`}
+                    aria-hidden="true"
+                  />
+                  <span>{option.label}</span>
                 </button>
               );
             })}

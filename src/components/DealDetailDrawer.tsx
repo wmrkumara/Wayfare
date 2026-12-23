@@ -105,10 +105,9 @@ export function DealDetailDrawer({
           </div>
 
           <div className="pt-5 border-t border-slate-200 text-xs text-slate-500 space-y-1">
-            <p className="font-medium text-slate-700">Partner disclosure</p>
+            <p className="font-medium text-slate-700">Booking details</p>
             <p>
-              Booking links redirect to {partner.name} via Travelpayouts marker{' '}
-              <span className="font-mono text-slate-700">{config.marker}</span>. Live availability, baggage rules, and final taxes are confirmed on the partner checkout page.
+              This link takes you directly to {partner.name}. Live availability, baggage rules, and final taxes are confirmed on the provider checkout page.
             </p>
           </div>
         </div>
