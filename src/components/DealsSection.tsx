@@ -166,19 +166,9 @@ export function DealsSection({
                 </button>
 
                 <div className="mt-auto pt-4 flex items-center justify-between gap-4 border-t border-slate-100">
-                  <div className="tabular-nums">
-                    <span className="text-lg font-semibold text-slate-900">
-                      ${deal.priceUsd}
-                    </span>
-                    {deal.originalPriceUsd && (
-                      <span className="ml-2 text-xs text-slate-400 line-through">
-                        ${deal.originalPriceUsd}
-                      </span>
-                    )}
-                    <span className="block text-xs text-slate-500">
-                      From · {deal.priceUnit}
-                    </span>
-                  </div>
+                  <span className="text-xs text-slate-500">
+                    {deal.durationLabel}
+                  </span>
 
                   <a
                     href={partnerUrl}
@@ -186,7 +176,7 @@ export function DealsSection({
                     rel="noopener noreferrer sponsored"
                     className="px-3.5 py-2 text-sm font-medium text-cobalt hover:text-white bg-transparent hover:bg-cobalt border border-cobalt/30 hover:border-cobalt rounded-md inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
                   >
-                    Book Deal
+                    Check live price
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>

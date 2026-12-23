@@ -112,49 +112,33 @@ export function DealDetailDrawer({
           </div>
         </div>
 
-        <div className="sticky bottom-0 bg-white border-t border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
-          <div className="tabular-nums">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold text-slate-900">
-                ${deal.priceUsd}
-              </span>
-              {deal.originalPriceUsd && (
-                <span className="text-xs text-slate-400 line-through">
-                  ${deal.originalPriceUsd}
-                </span>
-              )}
-            </div>
-            <span className="text-xs text-slate-500">From · {deal.priceUnit}</span>
-          </div>
+        <div className="sticky bottom-0 bg-white border-t border-slate-200 px-6 py-4 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onToggleSave(deal.id)}
+            aria-pressed={isSaved}
+            className={`px-3.5 py-2.5 rounded-md border text-sm font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer min-h-[42px] ${
+              isSaved
+                ? 'border-cobalt text-cobalt bg-cobalt/5'
+                : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            <Bookmark
+              className={`w-4 h-4 ${isSaved ? 'fill-cobalt' : ''}`}
+              aria-hidden="true"
+            />
+            {isSaved ? 'Saved' : 'Save'}
+          </button>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onToggleSave(deal.id)}
-              aria-pressed={isSaved}
-              className={`px-3.5 py-2.5 rounded-md border text-sm font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer min-h-[42px] ${
-                isSaved
-                  ? 'border-cobalt text-cobalt bg-cobalt/5'
-                  : 'border-slate-300 text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <Bookmark
-                className={`w-4 h-4 ${isSaved ? 'fill-cobalt' : ''}`}
-                aria-hidden="true"
-              />
-              {isSaved ? 'Saved' : 'Save'}
-            </button>
-
-            <a
-              href={partnerUrl}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap min-h-[42px]"
-            >
-              Open {partner.name}
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href={partnerUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="flex-1 px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap min-h-[42px]"
+          >
+            Check live price
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>

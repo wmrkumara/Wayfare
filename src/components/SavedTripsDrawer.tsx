@@ -32,8 +32,6 @@ export function SavedTripsDrawer({
 
   if (!isOpen) return null;
 
-  const estimatedTotal = savedDeals.reduce((sum, d) => sum + d.priceUsd, 0);
-
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end"
@@ -124,11 +122,8 @@ export function SavedTripsDrawer({
                         {partner.name} · {deal.destination}
                       </p>
                       <div className="mt-auto pt-2 flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 tabular-nums">
-                          ${deal.priceUsd}{' '}
-                          <span className="text-xs font-normal text-slate-500">
-                            {deal.priceUnit}
-                          </span>
+                        <span className="text-xs text-slate-500">
+                          {deal.seasonWindow}
                         </span>
                         <a
                           href={partnerUrl}
@@ -136,7 +131,7 @@ export function SavedTripsDrawer({
                           rel="noopener noreferrer sponsored"
                           className="text-xs font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1 whitespace-nowrap"
                         >
-                          Book
+                          Check live price
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
                         </a>
                       </div>
@@ -150,14 +145,8 @@ export function SavedTripsDrawer({
 
         {savedDeals.length > 0 && (
           <div className="border-t border-slate-200 px-6 py-4 bg-mist space-y-3">
-            <div className="flex items-baseline justify-between text-sm">
-              <span className="text-slate-600">Combined starting estimate</span>
-              <span className="text-lg font-semibold text-slate-900 tabular-nums">
-                ${estimatedTotal}
-              </span>
-            </div>
             <p className="text-xs text-slate-500">
-              Prices vary by date and traveler count. Open each partner link to confirm live checkout totals.
+              Prices vary by date and traveler count. Open each partner link to check live availability and totals.
             </p>
             <button
               type="button"

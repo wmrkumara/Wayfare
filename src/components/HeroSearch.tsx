@@ -78,20 +78,21 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    setValidationError(null);
-
+  const buildSearchResult = (): { dispatch: SearchDispatch | null; error: string | null } => {
     if (activeTab === 'flights') {
       const cleanOrigin = origin.trim().toUpperCase().slice(0, 3);
       const cleanDest = destination.trim().toUpperCase().slice(0, 3);
       if (cleanOrigin.length < 3 || cleanDest.length < 3) {
-        setValidationError('Enter valid 3-letter airport codes for origin and destination.');
-        return;
+        return {
+          dispatch: null,
+          error: 'Enter valid 3-letter airport codes for origin and destination.',
+        };
       }
       if (cleanOrigin === cleanDest) {
-        setValidationError('Origin and destination airports must be different.');
-        return;
+        return {
+          dispatch: null,
+          error: 'Origin and destination airports must be different.',
+        };
       }
       const rawAviasales = buildAviasalesSearchUrl(
         cleanOrigin,
@@ -102,69 +103,104 @@ export function HeroSearch({ config }: HeroSearchProps) {
       );
       const rawHotellook = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanDest)}`;
 
-      setDispatch({
-        tab: 'flights',
-        title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
-        subtitle: `Depart ${departDate}${returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
-        primaryPartner: 'aviasales',
-        primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
-        secondaryPartner: 'hotellook',
-        secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config),
-        secondaryLabel: 'Compare Stays on Hotellook',
-      });
-      return;
+      return {
+        error: null,
+        dispatch: {
+          tab: 'flights',
+          title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
+          subtitle: `Depart ${departDate}${returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
+          primaryPartner: 'aviasales',
+          primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
+          secondaryPartner: 'hotellook',
+          secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config),
+          secondaryLabel: 'Compare Stays on Hotellook',
+        },
+      };
     }
 
     const cleanCity = cityQuery.trim();
     if (!cleanCity) {
-      setValidationError('Enter a city, island, or country to search partner inventory.');
-      return;
+      return {
+        dispatch: null,
+        error: 'Enter a city, island, or country to search partner inventory.',
+      };
     }
 
     if (activeTab === 'stays') {
       const rawStay = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanCity)}&checkIn=${encodeURIComponent(departDate)}&checkOut=${encodeURIComponent(returnDate)}&adults=${travelers}`;
       const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
-      setDispatch({
-        tab: 'stays',
-        title: `Stays in ${cleanCity} · ${travelers} ${travelers === 1 ? 'guest' : 'guests'}`,
-        subtitle: `${departDate} to ${returnDate}`,
-        primaryPartner: 'hotellook',
-        primaryUrl: buildTravelpayoutsUrl('hotellook', rawStay, config),
-        secondaryPartner: 'getyourguide',
-        secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
-        secondaryLabel: 'Browse Local Tours',
-      });
-      return;
+      return {
+        error: null,
+        dispatch: {
+          tab: 'stays',
+          title: `Stays in ${cleanCity} · ${travelers} ${travelers === 1 ? 'guest' : 'guests'}`,
+          subtitle: `${departDate} to ${returnDate}`,
+          primaryPartner: 'hotellook',
+          primaryUrl: buildTravelpayoutsUrl('hotellook', rawStay, config),
+          secondaryPartner: 'getyourguide',
+          secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
+          secondaryLabel: 'Browse Local Tours',
+        },
+      };
     }
 
     if (activeTab === 'experiences') {
       const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
       const rawTaxi = `https://kiwitaxi.com/search?q=${encodeURIComponent(cleanCity)}`;
-      setDispatch({
-        tab: 'experiences',
-        title: `Experiences in ${cleanCity}`,
-        subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
-        primaryPartner: 'getyourguide',
-        primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
-        secondaryPartner: 'kiwitaxi',
-        secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config),
-        secondaryLabel: 'Book Airport Transfer',
-      });
-      return;
+      return {
+        error: null,
+        dispatch: {
+          tab: 'experiences',
+          title: `Experiences in ${cleanCity}`,
+          subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
+          primaryPartner: 'getyourguide',
+          primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
+          secondaryPartner: 'kiwitaxi',
+          secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config),
+          secondaryLabel: 'Book Airport Transfer',
+        },
+      };
     }
 
     const rawCar = `https://www.discovercars.com/search?q=${encodeURIComponent(cleanCity)}`;
     const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
-    setDispatch({
-      tab: 'essentials',
-      title: `Car rentals & eSIMs for ${cleanCity}`,
-      subtitle: `Pick up ${departDate} · Return ${returnDate}`,
-      primaryPartner: 'discovercars',
-      primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config),
-      secondaryPartner: 'airalo',
-      secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
-      secondaryLabel: 'View Airalo eSIM Plans',
-    });
+    return {
+      error: null,
+      dispatch: {
+        tab: 'essentials',
+        title: `Car rentals & eSIMs for ${cleanCity}`,
+        subtitle: `Pick up ${departDate} · Return ${returnDate}`,
+        primaryPartner: 'discovercars',
+        primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config),
+        secondaryPartner: 'airalo',
+        secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
+        secondaryLabel: 'View Airalo eSIM Plans',
+      },
+    };
+  };
+
+  const liveSearch = buildSearchResult();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (liveSearch.error || !liveSearch.dispatch) {
+      setValidationError(liveSearch.error);
+      setDispatch(null);
+      return;
+    }
+    setValidationError(null);
+    setDispatch(liveSearch.dispatch);
+  };
+
+  const handleSearchClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (liveSearch.error || !liveSearch.dispatch) {
+      e.preventDefault();
+      setValidationError(liveSearch.error);
+      setDispatch(null);
+      return;
+    }
+    setValidationError(null);
+    setDispatch(liveSearch.dispatch);
   };
 
   const handleCopy = async (url: string) => {
@@ -345,7 +381,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     id="traveler-count"
                     value={travelers}
                     onChange={(e) => setTravelers(Number(e.target.value))}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 pl-3 pr-8 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
@@ -356,13 +392,16 @@ export function HeroSearch({ config }: HeroSearchProps) {
                 </div>
 
                 <div className="sm:col-span-2 lg:col-span-2">
-                  <button
-                    type="submit"
+                  <a
+                    href={liveSearch.dispatch?.primaryUrl ?? '#search'}
+                    target={liveSearch.dispatch ? '_blank' : undefined}
+                    rel={liveSearch.dispatch ? 'noopener noreferrer sponsored' : undefined}
+                    onClick={handleSearchClick}
                     className="w-full h-11 px-5 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt"
                   >
                     <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Search Deals
-                  </button>
+                  </a>
                 </div>
               </div>
 
