@@ -6,7 +6,17 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/Wayfare/',
     plugins: [
+      {
+        name: 'github-pages-asset-paths',
+        apply: 'build',
+        enforce: 'pre',
+        transform(code: string, id: string) {
+          if (!id.endsWith('travelData.ts')) return null;
+          return code.replaceAll("'/src/assets/", "'/Wayfare/src/assets/");
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
