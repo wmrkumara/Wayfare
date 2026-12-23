@@ -8,7 +8,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { AffiliateConfig, DealCategory, TravelDeal } from '../types';
-import { buildTravelpayoutsUrl, PARTNER_PROGRAMS } from '../data/travelData';
+import {
+  buildTravelpayoutsUrl,
+  isPartnerEnabled,
+  PARTNER_PROGRAMS,
+} from '../data/travelData';
 import { SafeImage } from './SafeImage';
 
 interface DealsSectionProps {
@@ -43,10 +47,26 @@ export function DealsSection({
   onSelectDeal,
   config,
 }: DealsSectionProps) {
+  const enabledDeals = deals.filter((deal) => isPartnerEnabled(deal.partnerId));
+  const enabledCategories = new Set<DealCategory>(
+    enabledDeals.map((deal) => deal.category),
+  );
+  const visibleFilters = FILTER_OPTIONS.filter(
+    (option) =>
+      option.id === 'all' || enabledCategories.has(option.id),
+  );
+  const currentCategory =
+    activeCategory === 'all' || enabledCategories.has(activeCategory)
+      ? activeCategory
+      : 'all';
   const filteredDeals =
-    activeCategory === 'all'
-      ? deals
-      : deals.filter((deal) => deal.category === activeCategory);
+    currentCategory === 'all'
+      ? enabledDeals
+      : enabledDeals.filter((deal) => deal.category === currentCategory);
+
+  if (enabledDeals.length === 0) {
+    return null;
+  }
 
   return (
     <section id="deals" className="py-16 sm:py-20 bg-white">
@@ -57,38 +77,42 @@ export function DealsSection({
               Curated Offers · Direct Partner Links
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-slate-900 [text-wrap:balance]">
-              Featured fares, stays & routes
+              {enabledCategories.size === 1 && enabledCategories.has('flights')
+                ? 'Featured flight routes'
+                : 'Featured fares, stays & routes'}
             </h2>
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter deals by category"
-            className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full"
-          >
-            {FILTER_OPTIONS.map((option) => {
-              const isActive = activeCategory === option.id;
-              const Icon = option.Icon;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => onCategoryChange(option.id)}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[38px] ${
-                    isActive
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Icon
-                    className={`w-3.5 h-3.5 shrink-0 ${option.iconColor}`}
-                    aria-hidden="true"
-                  />
-                  <span>{option.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {enabledCategories.size > 1 && (
+            <div
+              role="group"
+              aria-label="Filter deals by category"
+              className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full"
+            >
+              {visibleFilters.map((option) => {
+                const isActive = currentCategory === option.id;
+                const Icon = option.Icon;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => onCategoryChange(option.id)}
+                    className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[38px] ${
+                      isActive
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-3.5 h-3.5 shrink-0 ${option.iconColor}`}
+                      aria-hidden="true"
+                    />
+                    <span>{option.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">

@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { Bookmark, Check, ExternalLink, X } from 'lucide-react';
 import type { AffiliateConfig, TravelDeal } from '../types';
-import { buildTravelpayoutsUrl, PARTNER_PROGRAMS } from '../data/travelData';
+import {
+  buildTravelpayoutsUrl,
+  isPartnerEnabled,
+  PARTNER_PROGRAMS,
+} from '../data/travelData';
 import { SafeImage } from './SafeImage';
 
 interface DealDetailDrawerProps {
@@ -28,7 +32,7 @@ export function DealDetailDrawer({
     return () => window.removeEventListener('keydown', handleKey);
   }, [deal, onClose]);
 
-  if (!deal) return null;
+  if (!deal || !isPartnerEnabled(deal.partnerId)) return null;
 
   const partner = PARTNER_PROGRAMS[deal.partnerId];
   const partnerUrl = buildTravelpayoutsUrl(deal.partnerId, deal.targetPath, config);

@@ -1,6 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { AffiliateConfig, DestinationGuide } from '../types';
-import { buildTravelpayoutsUrl } from '../data/travelData';
+import {
+  buildTravelpayoutsUrl,
+  isPartnerEnabled,
+} from '../data/travelData';
 import { SafeImage } from './SafeImage';
 
 interface DestinationsSectionProps {
@@ -11,6 +14,45 @@ interface DestinationsSectionProps {
 export function DestinationsSection({ guides, config }: DestinationsSectionProps) {
   const featured = guides.find((g) => g.featured) ?? guides[0];
   const secondary = guides.filter((g) => g.id !== featured.id);
+  const flightsEnabled = isPartnerEnabled('aviasales');
+  const staysEnabled = isPartnerEnabled('hotellook');
+  const toursEnabled = isPartnerEnabled('getyourguide');
+
+  const getGuideLinks = (guide: DestinationGuide, detailed: boolean) => {
+    const links: { label: string; url: string; primary: boolean }[] = [];
+    if (flightsEnabled) {
+      links.push({
+        label: detailed ? `Flights to ${guide.airportCode}` : 'Flights',
+        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config),
+        primary: true,
+      });
+    }
+    if (staysEnabled) {
+      links.push({
+        label: detailed ? 'Compare Stays' : 'Stays',
+        url: buildTravelpayoutsUrl('hotellook', guide.stayPath, config),
+        primary: !flightsEnabled,
+      });
+    }
+    if (toursEnabled) {
+      links.push({
+        label: detailed ? 'Local Experiences' : 'Tours',
+        url: buildTravelpayoutsUrl('getyourguide', guide.tourPath, config),
+        primary: !flightsEnabled && !staysEnabled,
+      });
+    }
+
+    // Fallback: if no partner is enabled for this destination card, route to an Aviasales flight search.
+    if (links.length === 0) {
+      links.push({
+        label: `Search flights to ${guide.airportCode}`,
+        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config),
+        primary: true,
+      });
+    }
+
+    return links;
+  };
 
   return (
     <section id="destinations" className="py-16 sm:py-20 bg-mist border-y border-slate-200/80">
@@ -55,33 +97,22 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
               </p>
 
               <div className="mt-auto pt-6 flex flex-wrap items-center gap-4 border-t border-slate-100">
-                <a
-                  href={buildTravelpayoutsUrl('aviasales', featured.flightPath, config)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="text-sm font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  Flights to {featured.airportCode}
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={buildTravelpayoutsUrl('hotellook', featured.stayPath, config)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="text-sm font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  Compare Stays
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={buildTravelpayoutsUrl('getyourguide', featured.tourPath, config)}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="text-sm font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  Local Experiences
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                {getGuideLinks(featured, true).map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    className={`text-sm font-medium inline-flex items-center gap-1 whitespace-nowrap ${
+                      link.primary
+                        ? 'text-cobalt hover:text-cobalt-dark'
+                        : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    {link.label}
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </div>
           </article>
@@ -113,33 +144,22 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
                     </p>
 
                     <div className="mt-auto pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <a
-                        href={buildTravelpayoutsUrl('aviasales', guide.flightPath, config)}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="text-sm font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1 whitespace-nowrap"
-                      >
-                        Flights
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                      <a
-                        href={buildTravelpayoutsUrl('hotellook', guide.stayPath, config)}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="text-sm font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 whitespace-nowrap"
-                      >
-                        Stays
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                      <a
-                        href={buildTravelpayoutsUrl('getyourguide', guide.tourPath, config)}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="text-sm font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 whitespace-nowrap"
-                      >
-                        Tours
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
+                      {getGuideLinks(guide, false).map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className={`text-sm font-medium inline-flex items-center gap-1 whitespace-nowrap ${
+                            link.primary
+                              ? 'text-cobalt hover:text-cobalt-dark'
+                              : 'text-slate-700 hover:text-slate-900'
+                          }`}
+                        >
+                          {link.label}
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      ))}
                     </div>
                   </div>
                 </div>

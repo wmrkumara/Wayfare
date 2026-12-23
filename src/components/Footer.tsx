@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import type { AffiliateConfig, DealCategory, PartnerId } from '../types';
-import { buildTravelpayoutsUrl } from '../data/travelData';
+import {
+  buildTravelpayoutsUrl,
+  formatCategoryPhrase,
+  getEnabledPartners,
+  isPartnerEnabled,
+} from '../data/travelData';
 
 interface FooterProps {
   config: AffiliateConfig;
@@ -50,36 +55,46 @@ const POPULAR_ROUTES: RouteLink[] = [
   },
 ];
 
-const INFO_MODALS: Record<InfoModalId, { title: string; paragraphs: string[] }> = {
-  about: {
-    title: 'About Wayfare',
-    paragraphs: [
-      'Wayfare is an independent travel discovery guide curated to help travelers compare flights, boutique stays, small-group tours, car rentals, airport transfers, and regional data eSIMs without clutter.',
-      'We focus on shoulder-season routes, transparent starting estimates, and direct handoffs to established booking providers so you always complete your reservation with full fare, baggage, and cancellation visibility.',
-    ],
-  },
-  disclosure: {
-    title: 'Affiliate Disclosure',
-    paragraphs: [
-      'Some links on Wayfare are partner links. When you click through and complete a flight, hotel, tour, car rental, transfer, or eSIM booking, Wayfare may earn a small referral commission at zero extra cost to you.',
-      'Editorial picks and destination guides are organized around route value, seasonality, and traveler utility. Final prices, taxes, and booking policies are always controlled by the destination provider.',
-    ],
-  },
-  privacy: {
-    title: 'Privacy Policy',
-    paragraphs: [
-      'Wayfare stores your Saved Trips list locally inside your own browser so you can compare routes and stays across visits without creating an account.',
-      'If you subscribe to weekly fare alerts, your email is used solely for seasonal deal updates. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
-    ],
-  },
-  terms: {
-    title: 'Terms of Use',
-    paragraphs: [
-      'Wayfare provides informational travel planning content and comparison links. We do not issue airline tickets, manage hotel reservations, or process travel payments directly.',
-      'Displayed prices are starting estimates gathered for planning convenience and may change based on travel dates, seat inventory, and currency rates. Always review final terms and cancellation windows on the partner checkout page.',
-    ],
-  },
-};
+function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: string[] }> {
+  const phrase = formatCategoryPhrase(true);
+  const onlyFlights =
+    getEnabledPartners().length === 1 && isPartnerEnabled('aviasales');
+
+  return {
+    about: {
+      title: 'About Wayfare',
+      paragraphs: [
+        onlyFlights
+          ? 'Wayfare is an independent flight discovery guide curated to help travelers compare international airfares and seasonal routes without clutter.'
+          : `Wayfare is an independent travel discovery guide curated to help travelers compare ${phrase} without clutter.`,
+        'We focus on shoulder-season routes and direct handoffs to trusted booking providers so you always complete your reservation with full fare, baggage, and cancellation visibility.',
+      ],
+    },
+    disclosure: {
+      title: 'Affiliate Disclosure',
+      paragraphs: [
+        onlyFlights
+          ? 'Some links on Wayfare are partner links. When you click through and complete a flight booking, Wayfare may earn a small referral commission at zero extra cost to you.'
+          : `Some links on Wayfare are partner links. When you click through and complete a booking covering ${phrase}, Wayfare may earn a small referral commission at zero extra cost to you.`,
+        'Editorial picks and destination guides are organized around route value, seasonality, and traveler utility. Final prices, taxes, and booking policies are always controlled by the destination provider.',
+      ],
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      paragraphs: [
+        'Wayfare stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
+        'If you subscribe to weekly fare alerts, your email is used solely for seasonal deal updates. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
+      ],
+    },
+    terms: {
+      title: 'Terms of Use',
+      paragraphs: [
+        'Wayfare provides informational travel planning content and comparison links. We do not issue airline tickets or process travel payments directly.',
+        'Live availability, ticket pricing, baggage rules, and cancellation windows are always confirmed directly on the partner checkout page.',
+      ],
+    },
+  };
+}
 
 export function Footer({
   config,
@@ -90,6 +105,18 @@ export function Footer({
   const [error, setError] = useState<string | null>(null);
   const [subscribed, setSubscribed] = useState(false);
   const [activeInfo, setActiveInfo] = useState<InfoModalId | null>(null);
+
+  const visibleRoutes = POPULAR_ROUTES.filter((route) =>
+    isPartnerEnabled(route.partnerId),
+  );
+  const flightsEnabled = isPartnerEnabled('aviasales');
+  const staysEnabled = isPartnerEnabled('hotellook');
+  const toursEnabled = isPartnerEnabled('getyourguide');
+  const carsEnabled = isPartnerEnabled('discovercars');
+  const transfersEnabled = isPartnerEnabled('kiwitaxi');
+  const esimEnabled = isPartnerEnabled('airalo');
+  const categoryPhrase = formatCategoryPhrase(true);
+  const infoModals = buildInfoModals();
 
   useEffect(() => {
     if (!activeInfo) return;
@@ -131,7 +158,9 @@ export function Footer({
                 Weekly flight drops & seasonal guides
               </p>
               <p className="text-sm text-slate-400 max-w-lg leading-relaxed">
-                One quiet dispatch each week covering lower shoulder-season airfares, boutique hotel openings, and flexible coastal routes.
+                {staysEnabled
+                  ? 'One quiet dispatch each week covering lower shoulder-season airfares, boutique hotel openings, and flexible coastal routes.'
+                  : 'One quiet dispatch each week covering shoulder-season airfare windows and flexible international flight routes.'}
               </p>
             </div>
 
@@ -183,41 +212,43 @@ export function Footer({
                 Wayfare
               </p>
               <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
-                Independent travel curation connecting you directly to trusted airlines, boutique stays, guided experiences, car rentals, and travel eSIMs.
+                Independent travel curation connecting you directly to trusted providers for {categoryPhrase}.
               </p>
               <p className="text-xs text-slate-500 pt-1">
                 Editorial picks updated seasonally · Worldwide routes
               </p>
             </div>
 
-            <nav
-              aria-label="Popular travel routes"
-              className="lg:col-span-3 space-y-3 text-sm"
-            >
-              <p className="font-semibold text-white">Popular Routes</p>
-              <ul className="space-y-2.5 text-slate-400">
-                {POPULAR_ROUTES.map((route) => (
-                  <li key={route.label}>
-                    <a
-                      href={buildTravelpayoutsUrl(
-                        route.partnerId,
-                        route.targetUrl,
-                        config,
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="hover:text-white transition-colors inline-flex items-center gap-1"
-                    >
-                      <span>{route.label}</span>
-                      <ArrowUpRight
-                        className="w-3 h-3 text-slate-600 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            {visibleRoutes.length > 0 && (
+              <nav
+                aria-label="Popular travel routes"
+                className="lg:col-span-3 space-y-3 text-sm"
+              >
+                <p className="font-semibold text-white">Popular Routes</p>
+                <ul className="space-y-2.5 text-slate-400">
+                  {visibleRoutes.map((route) => (
+                    <li key={route.label}>
+                      <a
+                        href={buildTravelpayoutsUrl(
+                          route.partnerId,
+                          route.targetUrl,
+                          config,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        className="hover:text-white transition-colors inline-flex items-center gap-1"
+                      >
+                        <span>{route.label}</span>
+                        <ArrowUpRight
+                          className="w-3 h-3 text-slate-600 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
 
             <nav
               aria-label="Travel categories and guides"
@@ -225,42 +256,54 @@ export function Footer({
             >
               <p className="font-semibold text-white">Destinations & Deals</p>
               <ul className="space-y-2.5 text-slate-400">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleJumpCategory('flights')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
-                    International Flight Deals
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleJumpCategory('stays')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
-                    Boutique Stays & Hotels
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleJumpCategory('experiences')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
-                    Small-Group Tours & Passes
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => handleJumpCategory('essentials')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
-                    Car Rentals & Airport Transfers
-                  </button>
-                </li>
+                {flightsEnabled && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpCategory('flights')}
+                      className="hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      International Flight Deals
+                    </button>
+                  </li>
+                )}
+                {staysEnabled && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpCategory('stays')}
+                      className="hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      Boutique Stays & Hotels
+                    </button>
+                  </li>
+                )}
+                {toursEnabled && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpCategory('experiences')}
+                      className="hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      Small-Group Tours & Passes
+                    </button>
+                  </li>
+                )}
+                {(carsEnabled || transfersEnabled) && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => handleJumpCategory('essentials')}
+                      className="hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      {carsEnabled && transfersEnabled
+                        ? 'Car Rentals & Airport Transfers'
+                        : carsEnabled
+                          ? 'Car Rentals'
+                          : 'Airport Transfers'}
+                    </button>
+                  </li>
+                )}
                 <li>
                   <a
                     href="#destinations"
@@ -269,24 +312,26 @@ export function Footer({
                     Amalfi, Kyoto & Iceland Guides
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={buildTravelpayoutsUrl(
-                      'airalo',
-                      'https://www.airalo.com/',
-                      config,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="hover:text-white transition-colors inline-flex items-center gap-1"
-                  >
-                    <span>Regional Travel eSIMs</span>
-                    <ArrowUpRight
-                      className="w-3 h-3 text-slate-600 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </li>
+                {esimEnabled && (
+                  <li>
+                    <a
+                      href={buildTravelpayoutsUrl(
+                        'airalo',
+                        'https://www.airalo.com/',
+                        config,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className="hover:text-white transition-colors inline-flex items-center gap-1"
+                    >
+                      <span>Regional Travel eSIMs</span>
+                      <ArrowUpRight
+                        className="w-3 h-3 text-slate-600 shrink-0"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                )}
               </ul>
             </nav>
 
@@ -298,7 +343,7 @@ export function Footer({
               <ul className="space-y-2.5 text-slate-400">
                 <li>
                   <a href="#search" className="hover:text-white transition-colors">
-                    Flight & Stay Search
+                    {staysEnabled ? 'Flight & Stay Search' : 'Flight Search'}
                   </a>
                 </li>
                 <li>
@@ -357,7 +402,7 @@ export function Footer({
           {/* Concise SEO summary & legal disclosure */}
           <div className="pt-8 space-y-4">
             <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
-              Wayfare helps independent travelers compare cheap international flights, shoulder-season boutique hotels, guided walking tours, scenic rail passes, all-wheel-drive car rentals, fixed-price airport pickups, and international data eSIMs across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner airlines, hotels, and travel providers.
+              Wayfare helps independent travelers compare live {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
               <p>
@@ -387,7 +432,7 @@ export function Footer({
                 id="footer-info-title"
                 className="font-display text-2xl font-medium text-slate-900"
               >
-                {INFO_MODALS[activeInfo].title}
+                {infoModals[activeInfo].title}
               </h2>
               <button
                 type="button"
@@ -399,7 +444,7 @@ export function Footer({
               </button>
             </div>
             <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
-              {INFO_MODALS[activeInfo].paragraphs.map((paragraph) => (
+              {infoModals[activeInfo].paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>

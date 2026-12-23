@@ -19,6 +19,7 @@ export interface AffiliateConfig {
 
 export interface PartnerProgram {
   id: PartnerId;
+  enabled: boolean;
   name: string;
   category: string;
   programId: string;
@@ -72,9 +73,9 @@ export interface SearchDispatch {
   subtitle: string;
   primaryUrl: string;
   primaryPartner: PartnerId;
-  secondaryUrl: string;
-  secondaryPartner: PartnerId;
-  secondaryLabel: string;
+  secondaryUrl?: string;
+  secondaryPartner?: PartnerId;
+  secondaryLabel?: string;
 }
 
 export interface AirportSuggestion {

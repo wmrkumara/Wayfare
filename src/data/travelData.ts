@@ -25,6 +25,7 @@ export const DEFAULT_AFFILIATE_CONFIG: AffiliateConfig = {
 export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   aviasales: {
     id: 'aviasales',
+    enabled: true,
     name: 'Aviasales',
     category: 'Flights',
     programId: '4114',
@@ -35,6 +36,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   hotellook: {
     id: 'hotellook',
+    enabled: true,
     name: 'Hotellook',
     category: 'Stays',
     programId: '4115',
@@ -45,6 +47,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   getyourguide: {
     id: 'getyourguide',
+    enabled: true,
     name: 'GetYourGuide',
     category: 'Experiences',
     programId: '3965',
@@ -55,6 +58,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   discovercars: {
     id: 'discovercars',
+    enabled: true,
     name: 'DiscoverCars',
     category: 'Car Rentals',
     programId: '2868',
@@ -65,6 +69,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   kiwitaxi: {
     id: 'kiwitaxi',
+    enabled: true,
     name: 'Kiwitaxi',
     category: 'Airport Transfers',
     programId: '2011',
@@ -75,6 +80,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   airalo: {
     id: 'airalo',
+    enabled: true,
     name: 'Airalo',
     category: 'Travel eSIM',
     programId: '5496',
@@ -86,6 +92,24 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
 };
 
 export const PARTNER_LIST: PartnerProgram[] = Object.values(PARTNER_PROGRAMS);
+
+export function isPartnerEnabled(partnerId: PartnerId): boolean {
+  return Boolean(PARTNER_PROGRAMS[partnerId]?.enabled);
+}
+
+export function getEnabledPartners(): PartnerProgram[] {
+  return PARTNER_LIST.filter((partner) => partner.enabled);
+}
+
+export function formatCategoryPhrase(lowercase = true): string {
+  const labels = getEnabledPartners().map((p) =>
+    lowercase ? p.category.toLowerCase() : p.category,
+  );
+  if (labels.length === 0) return lowercase ? 'travel deals' : 'Travel Deals';
+  if (labels.length === 1) return labels[0];
+  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
+  return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
+}
 
 export const AIRPORT_SUGGESTIONS: AirportSuggestion[] = [
   { code: 'JFK', city: 'New York', country: 'United States' },

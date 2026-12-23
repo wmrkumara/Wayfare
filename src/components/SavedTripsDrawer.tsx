@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import { ExternalLink, Trash2, X } from 'lucide-react';
 import type { AffiliateConfig, TravelDeal } from '../types';
-import { buildTravelpayoutsUrl, PARTNER_PROGRAMS } from '../data/travelData';
+import {
+  buildTravelpayoutsUrl,
+  formatCategoryPhrase,
+  isPartnerEnabled,
+  PARTNER_PROGRAMS,
+} from '../data/travelData';
 import { SafeImage } from './SafeImage';
 
 interface SavedTripsDrawerProps {
@@ -32,6 +37,11 @@ export function SavedTripsDrawer({
 
   if (!isOpen) return null;
 
+  const visibleSavedDeals = savedDeals.filter((deal) =>
+    isPartnerEnabled(deal.partnerId),
+  );
+  const categoryPhrase = formatCategoryPhrase(true);
+
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end"
@@ -55,7 +65,7 @@ export function SavedTripsDrawer({
               Saved Trips
             </h2>
             <p className="text-xs text-slate-500 tabular-nums">
-              {savedDeals.length} {savedDeals.length === 1 ? 'item' : 'items'} stored in your browser
+              {visibleSavedDeals.length} {visibleSavedDeals.length === 1 ? 'item' : 'items'} stored in your browser
             </p>
           </div>
           <button
@@ -69,13 +79,13 @@ export function SavedTripsDrawer({
         </div>
 
         <div className="flex-1 overflow-y-auto p-6">
-          {savedDeals.length === 0 ? (
+          {visibleSavedDeals.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
               <p className="font-display text-xl text-slate-900 mb-2">
                 Your trip list is empty
               </p>
               <p className="text-sm text-slate-600 max-w-xs mb-6">
-                Bookmark flights, stays, tours, or car rentals as you browse to compare partner rates side by side.
+                Bookmark {categoryPhrase} as you browse to check live partner rates side by side.
               </p>
               <button
                 type="button"
@@ -87,7 +97,7 @@ export function SavedTripsDrawer({
             </div>
           ) : (
             <ul className="divide-y divide-slate-200">
-              {savedDeals.map((deal) => {
+              {visibleSavedDeals.map((deal) => {
                 const partner = PARTNER_PROGRAMS[deal.partnerId];
                 const partnerUrl = buildTravelpayoutsUrl(
                   deal.partnerId,
@@ -143,7 +153,7 @@ export function SavedTripsDrawer({
           )}
         </div>
 
-        {savedDeals.length > 0 && (
+        {visibleSavedDeals.length > 0 && (
           <div className="border-t border-slate-200 px-6 py-4 bg-mist space-y-3">
             <p className="text-xs text-slate-500">
               Prices vary by date and traveler count. Open each partner link to check live availability and totals.

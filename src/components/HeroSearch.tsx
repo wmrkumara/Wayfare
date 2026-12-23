@@ -15,7 +15,10 @@ import {
   AIRPORT_SUGGESTIONS,
   buildAviasalesSearchUrl,
   buildTravelpayoutsUrl,
+  formatCategoryPhrase,
+  getEnabledPartners,
   HERO_IMAGE_URL,
+  isPartnerEnabled,
   PARTNER_PROGRAMS,
 } from '../data/travelData';
 import { SafeImage } from './SafeImage';
@@ -24,13 +27,14 @@ interface HeroSearchProps {
   config: AffiliateConfig;
 }
 
-const SEARCH_TABS: {
+const ALL_SEARCH_TABS: {
   id: SearchTab;
   label: string;
   Icon: typeof Plane;
   iconBg: string;
   iconColor: string;
   activeBorder: string;
+  isAvailable: () => boolean;
 }[] = [
   {
     id: 'flights',
@@ -39,6 +43,7 @@ const SEARCH_TABS: {
     iconBg: 'bg-sky-100',
     iconColor: 'text-sky-600',
     activeBorder: 'border-sky-600',
+    isAvailable: () => isPartnerEnabled('aviasales'),
   },
   {
     id: 'stays',
@@ -47,6 +52,7 @@ const SEARCH_TABS: {
     iconBg: 'bg-amber-100',
     iconColor: 'text-amber-600',
     activeBorder: 'border-amber-600',
+    isAvailable: () => isPartnerEnabled('hotellook'),
   },
   {
     id: 'experiences',
@@ -55,19 +61,36 @@ const SEARCH_TABS: {
     iconBg: 'bg-emerald-100',
     iconColor: 'text-emerald-600',
     activeBorder: 'border-emerald-600',
+    isAvailable: () => isPartnerEnabled('getyourguide'),
   },
   {
     id: 'essentials',
-    label: 'Cars & eSIM',
+    label:
+      isPartnerEnabled('discovercars') && isPartnerEnabled('airalo')
+        ? 'Cars & eSIM'
+        : isPartnerEnabled('discovercars')
+          ? 'Car Rentals'
+          : 'Travel eSIM',
     Icon: Car,
     iconBg: 'bg-violet-100',
     iconColor: 'text-violet-600',
     activeBorder: 'border-violet-600',
+    isAvailable: () =>
+      isPartnerEnabled('discovercars') || isPartnerEnabled('airalo'),
   },
 ];
 
 export function HeroSearch({ config }: HeroSearchProps) {
-  const [activeTab, setActiveTab] = useState<SearchTab>('flights');
+  const visibleTabs = ALL_SEARCH_TABS.filter((tab) => tab.isAvailable());
+  const defaultTab: SearchTab = visibleTabs[0]?.id ?? 'flights';
+  const enabledPartners = getEnabledPartners();
+  const categoryPhrase = formatCategoryPhrase(true);
+  const categoryPhraseTitle = formatCategoryPhrase(false);
+
+  const [activeTab, setActiveTab] = useState<SearchTab>(defaultTab);
+  const currentTab: SearchTab = visibleTabs.some((t) => t.id === activeTab)
+    ? activeTab
+    : defaultTab;
   const [origin, setOrigin] = useState('JFK');
   const [destination, setDestination] = useState('LIS');
   const [cityQuery, setCityQuery] = useState('Amalfi Coast');
@@ -79,7 +102,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const buildSearchResult = (): { dispatch: SearchDispatch | null; error: string | null } => {
-    if (activeTab === 'flights') {
+    if (currentTab === 'flights') {
       const cleanOrigin = origin.trim().toUpperCase().slice(0, 3);
       const cleanDest = destination.trim().toUpperCase().slice(0, 3);
       if (cleanOrigin.length < 3 || cleanDest.length < 3) {
@@ -101,6 +124,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         returnDate,
         travelers,
       );
+      const hotellookEnabled = isPartnerEnabled('hotellook');
       const rawHotellook = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanDest)}`;
 
       return {
@@ -111,9 +135,13 @@ export function HeroSearch({ config }: HeroSearchProps) {
           subtitle: `Depart ${departDate}${returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
           primaryPartner: 'aviasales',
           primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
-          secondaryPartner: 'hotellook',
-          secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config),
-          secondaryLabel: 'Compare Stays on Hotellook',
+          ...(hotellookEnabled
+            ? {
+                secondaryPartner: 'hotellook' as const,
+                secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config),
+                secondaryLabel: 'Compare Stays on Hotellook',
+              }
+            : {}),
         },
       };
     }
@@ -126,8 +154,9 @@ export function HeroSearch({ config }: HeroSearchProps) {
       };
     }
 
-    if (activeTab === 'stays') {
+    if (currentTab === 'stays' && isPartnerEnabled('hotellook')) {
       const rawStay = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanCity)}&checkIn=${encodeURIComponent(departDate)}&checkOut=${encodeURIComponent(returnDate)}&adults=${travelers}`;
+      const tourEnabled = isPartnerEnabled('getyourguide');
       const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
       return {
         error: null,
@@ -137,15 +166,20 @@ export function HeroSearch({ config }: HeroSearchProps) {
           subtitle: `${departDate} to ${returnDate}`,
           primaryPartner: 'hotellook',
           primaryUrl: buildTravelpayoutsUrl('hotellook', rawStay, config),
-          secondaryPartner: 'getyourguide',
-          secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
-          secondaryLabel: 'Browse Local Tours',
+          ...(tourEnabled
+            ? {
+                secondaryPartner: 'getyourguide' as const,
+                secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
+                secondaryLabel: 'Browse Local Tours',
+              }
+            : {}),
         },
       };
     }
 
-    if (activeTab === 'experiences') {
+    if (currentTab === 'experiences' && isPartnerEnabled('getyourguide')) {
       const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
+      const taxiEnabled = isPartnerEnabled('kiwitaxi');
       const rawTaxi = `https://kiwitaxi.com/search?q=${encodeURIComponent(cleanCity)}`;
       return {
         error: null,
@@ -155,28 +189,58 @@ export function HeroSearch({ config }: HeroSearchProps) {
           subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
           primaryPartner: 'getyourguide',
           primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
-          secondaryPartner: 'kiwitaxi',
-          secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config),
-          secondaryLabel: 'Book Airport Transfer',
+          ...(taxiEnabled
+            ? {
+                secondaryPartner: 'kiwitaxi' as const,
+                secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config),
+                secondaryLabel: 'Book Airport Transfer',
+              }
+            : {}),
         },
       };
     }
 
-    const rawCar = `https://www.discovercars.com/search?q=${encodeURIComponent(cleanCity)}`;
-    const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
-    return {
-      error: null,
-      dispatch: {
-        tab: 'essentials',
-        title: `Car rentals & eSIMs for ${cleanCity}`,
-        subtitle: `Pick up ${departDate} · Return ${returnDate}`,
-        primaryPartner: 'discovercars',
-        primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config),
-        secondaryPartner: 'airalo',
-        secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
-        secondaryLabel: 'View Airalo eSIM Plans',
-      },
-    };
+    const carsEnabled = isPartnerEnabled('discovercars');
+    const esimEnabled = isPartnerEnabled('airalo');
+    if (carsEnabled) {
+      const rawCar = `https://www.discovercars.com/search?q=${encodeURIComponent(cleanCity)}`;
+      const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
+      return {
+        error: null,
+        dispatch: {
+          tab: 'essentials',
+          title: esimEnabled
+            ? `Car rentals & eSIMs for ${cleanCity}`
+            : `Car rentals in ${cleanCity}`,
+          subtitle: `Pick up ${departDate} · Return ${returnDate}`,
+          primaryPartner: 'discovercars',
+          primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config),
+          ...(esimEnabled
+            ? {
+                secondaryPartner: 'airalo' as const,
+                secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
+                secondaryLabel: 'View Airalo eSIM Plans',
+              }
+            : {}),
+        },
+      };
+    }
+
+    if (esimEnabled) {
+      const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
+      return {
+        error: null,
+        dispatch: {
+          tab: 'essentials',
+          title: `Travel eSIMs for ${cleanCity}`,
+          subtitle: 'Instant local and regional data plans',
+          primaryPartner: 'airalo',
+          primaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
+        },
+      };
+    }
+
+    return { dispatch: null, error: null };
   };
 
   const liveSearch = buildSearchResult();
@@ -230,13 +294,13 @@ export function HeroSearch({ config }: HeroSearchProps) {
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 pb-12 lg:pb-16">
           <div className="max-w-2xl mb-8 lg:mb-10">
             <p className="text-sm font-medium tracking-wide text-white/85 mb-3">
-              Curated Travel Search · Flights, Stays & Experiences
+              Curated Travel Search · {categoryPhraseTitle}
             </p>
             <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
               Plan thoughtful trips with direct partner fares.
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              Compare live flights, boutique stays, guided tours, car rentals, and local eSIMs from trusted travel partners in one quiet workspace.
+              Compare live {categoryPhrase} from trusted travel partners in one quiet workspace.
             </p>
           </div>
 
@@ -246,8 +310,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
               aria-label="Search category"
               className="flex items-center gap-2 px-4 pt-3 border-b border-slate-200 overflow-x-auto"
             >
-              {SEARCH_TABS.map((tab) => {
-                const isActive = activeTab === tab.id;
+              {visibleTabs.map((tab) => {
+                const isActive = currentTab === tab.id;
                 const Icon = tab.Icon;
                 return (
                   <button
@@ -280,7 +344,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
 
             <form onSubmit={handleSearch} className="p-4 sm:p-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
-                {activeTab === 'flights' ? (
+                {currentTab === 'flights' ? (
                   <>
                     <div className="lg:col-span-2">
                       <label
@@ -343,7 +407,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     htmlFor="depart-date"
                     className="block text-xs font-medium text-slate-600 mb-1.5"
                   >
-                    {activeTab === 'stays' ? 'Check-in' : 'Depart'}
+                    {currentTab === 'stays' ? 'Check-in' : 'Depart'}
                   </label>
                   <input
                     id="depart-date"
@@ -359,7 +423,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     htmlFor="return-date"
                     className="block text-xs font-medium text-slate-600 mb-1.5"
                   >
-                    {activeTab === 'stays' ? 'Check-out' : 'Return'}
+                    {currentTab === 'stays' ? 'Check-out' : 'Return'}
                   </label>
                   <input
                     id="return-date"
@@ -441,15 +505,20 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
 
-                    <a
-                      href={dispatch.secondaryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap min-h-[40px]"
-                    >
-                      {dispatch.secondaryLabel}
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    </a>
+                    {dispatch.secondaryUrl &&
+                      dispatch.secondaryPartner &&
+                      isPartnerEnabled(dispatch.secondaryPartner) &&
+                      dispatch.secondaryLabel && (
+                        <a
+                          href={dispatch.secondaryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored"
+                          className="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap min-h-[40px]"
+                        >
+                          {dispatch.secondaryLabel}
+                          <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      )}
 
                     <button
                       type="button"
@@ -479,20 +548,28 @@ export function HeroSearch({ config }: HeroSearchProps) {
       <div className="bg-mist border-b border-slate-200/80">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
           <div>
-            <p className="font-semibold text-slate-900 tabular-nums">6 Partner Networks</p>
-            <p className="text-slate-600 mt-0.5">Flights, stays, tours, cars, transfers & eSIM</p>
+            <p className="font-semibold text-slate-900">
+              {enabledPartners.length === 1
+                ? 'Live Flight Comparison'
+                : `${categoryPhraseTitle} Search`}
+            </p>
+            <p className="text-slate-600 mt-0.5">
+              {enabledPartners.length === 1
+                ? 'Compare airlines and agencies in real time'
+                : `Live ${categoryPhrase} from trusted providers`}
+            </p>
           </div>
           <div>
             <p className="font-semibold text-slate-900">Direct Booking</p>
             <p className="text-slate-600 mt-0.5">Reserve straight with trusted providers</p>
           </div>
           <div>
-            <p className="font-semibold text-slate-900">Transparent Pricing</p>
+            <p className="font-semibold text-slate-900">Live Partner Rates</p>
             <p className="text-slate-600 mt-0.5">Final fares confirmed on partner checkout</p>
           </div>
           <div>
             <p className="font-semibold text-slate-900">Saved Trip Shortlist</p>
-            <p className="text-slate-600 mt-0.5">Keep routes and stays in your browser</p>
+            <p className="text-slate-600 mt-0.5">Keep routes saved in your browser</p>
           </div>
         </div>
       </div>

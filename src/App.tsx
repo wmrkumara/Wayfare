@@ -3,6 +3,7 @@ import type { DealCategory, TravelDeal } from './types';
 import {
   DEFAULT_AFFILIATE_CONFIG,
   DESTINATION_GUIDES,
+  isPartnerEnabled,
   TRAVEL_DEALS,
 } from './data/travelData';
 import { Header } from './components/Header';
@@ -50,7 +51,14 @@ export default function App() {
     );
   };
 
-  const savedDeals = TRAVEL_DEALS.filter((deal) => savedIds.includes(deal.id));
+  const enabledDeals = TRAVEL_DEALS.filter((deal) =>
+    isPartnerEnabled(deal.partnerId),
+  );
+  const savedDeals = enabledDeals.filter((deal) => savedIds.includes(deal.id));
+  const activeSelectedDeal =
+    selectedDeal && isPartnerEnabled(selectedDeal.partnerId)
+      ? selectedDeal
+      : null;
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
@@ -84,8 +92,8 @@ export default function App() {
       />
 
       <DealDetailDrawer
-        deal={selectedDeal}
-        isSaved={selectedDeal ? savedIds.includes(selectedDeal.id) : false}
+        deal={activeSelectedDeal}
+        isSaved={activeSelectedDeal ? savedIds.includes(activeSelectedDeal.id) : false}
         onToggleSave={handleToggleSave}
         onClose={() => setSelectedDeal(null)}
         config={config}
