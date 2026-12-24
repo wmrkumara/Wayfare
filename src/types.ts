@@ -23,6 +23,7 @@ export interface PartnerProgram {
   name: string;
   category: string;
   programId: string;
+  campaignId?: string;
   typicalRate: string;
   cookieWindow: string;
   baseUrl: string;

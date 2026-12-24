@@ -157,7 +157,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     if (currentTab === 'stays' && isPartnerEnabled('hotellook')) {
       const rawStay = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanCity)}&checkIn=${encodeURIComponent(departDate)}&checkOut=${encodeURIComponent(returnDate)}&adults=${travelers}`;
       const tourEnabled = isPartnerEnabled('getyourguide');
-      const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
+      const rawTour = `https://www.klook.com/search/result/?query=${encodeURIComponent(cleanCity)}`;
       return {
         error: null,
         dispatch: {
@@ -178,7 +178,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     }
 
     if (currentTab === 'experiences' && isPartnerEnabled('getyourguide')) {
-      const rawTour = `https://www.getyourguide.com/s/?q=${encodeURIComponent(cleanCity)}`;
+      const rawTour = `https://www.klook.com/search/result/?query=${encodeURIComponent(cleanCity)}`;
       const taxiEnabled = isPartnerEnabled('kiwitaxi');
       const rawTaxi = `https://kiwitaxi.com/search?q=${encodeURIComponent(cleanCity)}`;
       return {
@@ -203,7 +203,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     const carsEnabled = isPartnerEnabled('discovercars');
     const esimEnabled = isPartnerEnabled('airalo');
     if (carsEnabled) {
-      const rawCar = `https://www.discovercars.com/search?q=${encodeURIComponent(cleanCity)}`;
+      const rawCar = `https://www.economybookings.com/`;
       const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
       return {
         error: null,

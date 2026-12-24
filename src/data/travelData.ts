@@ -16,8 +16,8 @@ import swissAlpsImg from '../assets/images/deal_swiss_alps_1798029138340.jpg';
 export const HERO_IMAGE_URL = heroAmalfiImg;
 
 export const DEFAULT_AFFILIATE_CONFIG: AffiliateConfig = {
-  marker: '622630',
-  trs: '',
+  marker: '248288', // Travelpayouts partner ID
+  trs: '622630', // project ID (TopGoviya until Wayfare has its own project)
   subId: 'wayfare_web',
   whiteLabelHost: '',
 };
@@ -29,6 +29,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
     name: 'Aviasales',
     category: 'Flights',
     programId: '4114',
+    campaignId: '100',
     typicalRate: 'Up to 1.5% of fare',
     cookieWindow: '30 days',
     baseUrl: 'https://www.aviasales.com',
@@ -36,7 +37,7 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   },
   hotellook: {
     id: 'hotellook',
-    enabled: true,
+    enabled: false,
     name: 'Hotellook',
     category: 'Stays',
     programId: '4115',
@@ -48,23 +49,25 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
   getyourguide: {
     id: 'getyourguide',
     enabled: true,
-    name: 'GetYourGuide',
+    name: 'Klook',
     category: 'Experiences',
-    programId: '3965',
+    programId: '4110',
+    campaignId: '137',
     typicalRate: '8% per completed booking',
     cookieWindow: '31 days',
-    baseUrl: 'https://www.getyourguide.com',
+    baseUrl: 'https://www.klook.com',
     summary: 'Skip-the-line tickets, architectural walking tours, ferries, and day trips worldwide.',
   },
   discovercars: {
     id: 'discovercars',
     enabled: true,
-    name: 'DiscoverCars',
+    name: 'Economybookings',
     category: 'Car Rentals',
-    programId: '2868',
+    programId: '2018',
+    campaignId: '10',
     typicalRate: '54%–70% revenue share',
     cookieWindow: '365 days',
-    baseUrl: 'https://www.discovercars.com',
+    baseUrl: 'https://www.economybookings.com',
     summary: 'International rental comparison covering local agencies and major airport desks.',
   },
   kiwitaxi: {
@@ -72,7 +75,8 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
     enabled: true,
     name: 'Kiwitaxi',
     category: 'Airport Transfers',
-    programId: '2011',
+    programId: '647',
+    campaignId: '1',
     typicalRate: '9%–12% per transfer',
     cookieWindow: '30 days',
     baseUrl: 'https://kiwitaxi.com',
@@ -83,7 +87,8 @@ export const PARTNER_PROGRAMS: Record<PartnerId, PartnerProgram> = {
     enabled: true,
     name: 'Airalo',
     category: 'Travel eSIM',
-    programId: '5496',
+    programId: '8310',
+    campaignId: '541',
     typicalRate: '10%–12% per eSIM pack',
     cookieWindow: '30 days',
     baseUrl: 'https://www.airalo.com',
@@ -198,9 +203,9 @@ export const TRAVEL_DEALS: TravelDeal[] = [
     highlights: [
       'Free cancellation up to 24 hours before departure',
       'Capped at 8 travelers for quiet temple courtyards',
-      'Mobile voucher confirmation via GetYourGuide',
+      'Mobile voucher confirmation via Klook',
     ],
-    targetPath: 'https://www.getyourguide.com/kyoto-l96826/',
+    targetPath: 'https://www.klook.com/search/result/?query=Kyoto',
   },
   {
     id: 'swiss-alpine-rail',
@@ -225,7 +230,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
       'Includes scenic valley stops with photo layovers',
       'Instant ticket delivery synced to your mobile wallet',
     ],
-    targetPath: 'https://www.getyourguide.com/switzerland-l1690/',
+    targetPath: 'https://www.klook.com/search/result/?query=Switzerland',
   },
   {
     id: 'iceland-coastal-drive',
@@ -250,7 +255,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
       'Clear fuel, deposit, and windshield protection breakdowns',
       'Direct pickup inside Keflavik International arrivals',
     ],
-    targetPath: 'https://www.discovercars.com/iceland',
+    targetPath: 'https://www.economybookings.com/',
   },
   {
     id: 'amalfi-coastal-transfer',
@@ -295,7 +300,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     featured: true,
     flightPath: 'https://www.aviasales.com/search/JFK1505NAP22051',
     stayPath: 'https://search.hotellook.com/?destination=Amalfi',
-    tourPath: 'https://www.getyourguide.com/amalfi-coast-l429/',
+    tourPath: 'https://www.klook.com/search/result/?query=Amalfi%20Coast',
   },
   {
     id: 'guide-kyoto',
@@ -312,7 +317,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     featured: false,
     flightPath: 'https://www.aviasales.com/search/JFK1011KIX20111',
     stayPath: 'https://search.hotellook.com/?destination=Kyoto',
-    tourPath: 'https://www.getyourguide.com/kyoto-l96826/',
+    tourPath: 'https://www.klook.com/search/result/?query=Kyoto',
   },
   {
     id: 'guide-iceland',
@@ -329,7 +334,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     featured: false,
     flightPath: 'https://www.aviasales.com/search/JFK0109KEF08091',
     stayPath: 'https://search.hotellook.com/?destination=Reykjavik',
-    tourPath: 'https://www.getyourguide.com/reykjavik-l32/',
+    tourPath: 'https://www.klook.com/search/result/?query=Reykjavik',
   },
 ];
 
@@ -375,6 +380,9 @@ export function buildTravelpayoutsUrl(
     p: program.programId,
     u: targetUrl,
   });
+  if (program.campaignId) {
+    params.set('campaign_id', program.campaignId);
+  }
 
   if (trs) {
     params.set('trs', trs);

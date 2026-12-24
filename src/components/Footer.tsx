@@ -51,7 +51,7 @@ const POPULAR_ROUTES: RouteLink[] = [
   {
     label: 'Swiss Alps Rail Tours',
     partnerId: 'getyourguide',
-    targetUrl: 'https://www.getyourguide.com/switzerland-l1690/',
+    targetUrl: 'https://www.klook.com/search/result/?query=Switzerland',
   },
 ];
 
