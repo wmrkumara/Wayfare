@@ -17,11 +17,11 @@ import {
   buildTravelpayoutsUrl,
   formatCategoryPhrase,
   getEnabledPartners,
-  HERO_IMAGE_URL,
   isPartnerEnabled,
   PARTNER_PROGRAMS,
 } from '../data/travelData';
 import { SafeImage } from './SafeImage';
+import heroImg from '../assets/images/hero_rockies.jpg';
 
 interface HeroSearchProps {
   config: AffiliateConfig;
@@ -279,29 +279,31 @@ export function HeroSearch({ config }: HeroSearchProps) {
 
   return (
     <section id="search" className="relative w-full">
-      <div className="relative min-h-[540px] lg:min-h-[600px] flex flex-col justify-end overflow-hidden bg-slate-900">
+      <div className="relative min-h-[540px] lg:min-h-[600px] flex flex-col justify-end overflow-hidden bg-brand-dark">
         <SafeImage
-          src={HERO_IMAGE_URL}
-          alt="Terraced hillside villas overlooking the calm deep blue sea along the Amalfi Coast"
-          fallbackLabel="Amalfi Coast"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          src={heroImg}
+          alt="Airplane wing over snowy mountains and a turquoise lake"
+          fallbackLabel="Mountains"
+          className="absolute inset-y-0 right-0 w-full lg:w-[70%] h-full object-cover object-[45%_center] lg:object-right"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-slate-950/20"
+          className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/55 lg:via-30% lg:via-brand-dark to-brand-dark/20 lg:to-60% lg:to-transparent"
         />
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 pb-12 lg:pb-16">
           <div className="max-w-2xl mb-8 lg:mb-10">
-            <p className="text-sm font-medium tracking-wide text-white/85 mb-3">
-              Curated Travel Search · {categoryPhraseTitle}
-            </p>
             <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
-              Plan thoughtful trips with <span className="text-sun">direct partner fares.</span>
+              Plan your next trip <span className="block text-sun">from Canada</span>
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              Compare live {categoryPhrase} from trusted travel partners in one quiet workspace.
+              Compare {categoryPhrase} from travel partners.
             </p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm text-white/90">
+              <li>✓ Trusted travel partners</li>
+              <li>✓ One place to compare</li>
+              <li>🍁 Made for Canadian travellers</li>
+            </ul>
           </div>
 
           <div className="bg-white rounded-xl shadow-xl overflow-hidden max-w-5xl">
@@ -545,34 +547,6 @@ export function HeroSearch({ config }: HeroSearchProps) {
         </div>
       </div>
 
-      <div className="bg-mist border-b border-slate-200/80">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-          <div>
-            <p className="font-semibold text-slate-900">
-              {enabledPartners.length === 1
-                ? 'Live Flight Comparison'
-                : `${categoryPhraseTitle} Search`}
-            </p>
-            <p className="text-slate-600 mt-0.5">
-              {enabledPartners.length === 1
-                ? 'Compare airlines and agencies in real time'
-                : `Live ${categoryPhrase} from trusted providers`}
-            </p>
-          </div>
-          <div>
-            <p className="font-semibold text-slate-900">Direct Booking</p>
-            <p className="text-slate-600 mt-0.5">Reserve straight with trusted providers</p>
-          </div>
-          <div>
-            <p className="font-semibold text-slate-900">Live Partner Rates</p>
-            <p className="text-slate-600 mt-0.5">Final fares confirmed on partner checkout</p>
-          </div>
-          <div>
-            <p className="font-semibold text-slate-900">Saved Trip Shortlist</p>
-            <p className="text-slate-600 mt-0.5">Keep routes saved in your browser</p>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

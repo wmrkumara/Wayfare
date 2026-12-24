@@ -19,7 +19,10 @@ export function Header({ savedCount, onOpenSaved }: HeaderProps) {
           >
             <Compass className="w-5 h-5 stroke-[2.2]" />
           </span>
-          <span>QuickyFlight</span>
+          <span className="leading-none">
+            QuickyFlight
+            <span className="block font-sans text-[0.625rem] tracking-[0.4em] text-brand text-right mt-1">CANADA 🍁</span>
+          </span>
         </a>
 
         <nav

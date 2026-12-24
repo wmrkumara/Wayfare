@@ -8,6 +8,7 @@ import {
 } from './data/travelData';
 import { Header } from './components/Header';
 import { HeroSearch } from './components/HeroSearch';
+import { PopularRoutes } from './components/PopularRoutes';
 import { DealsSection } from './components/DealsSection';
 import { DestinationsSection } from './components/DestinationsSection';
 import { DealDetailDrawer } from './components/DealDetailDrawer';
@@ -69,6 +70,8 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSearch config={config} />
+
+        <PopularRoutes config={config} />
 
         <DealsSection
           deals={TRAVEL_DEALS}

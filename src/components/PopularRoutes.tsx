@@ -1,0 +1,69 @@
+import { ArrowRight, Bus, Car, Compass, Plane, Smartphone } from 'lucide-react';
+import type { AffiliateConfig, PartnerId } from '../types';
+import { buildTravelpayoutsUrl, isPartnerEnabled } from '../data/travelData';
+import torontoImg from '../assets/images/route_toronto.jpg';
+import parisImg from '../assets/images/route_paris.jpg';
+import barcelonaImg from '../assets/images/route_barcelona.jpg';
+import tokyoImg from '../assets/images/route_tokyo.jpg';
+
+const ROUTES = [
+  { name: 'Toronto to London', code: 'YYZ1205LHR19051', image: torontoImg },
+  { name: 'New York to Paris', code: 'JFK1205CDG19051', image: parisImg },
+  { name: 'London to Barcelona', code: 'LHR1205BCN19051', image: barcelonaImg },
+  { name: 'Sydney to Tokyo', code: 'SYD1205HND19051', image: tokyoImg },
+];
+
+const SERVICES: { partner: PartnerId; title: string; text: string; Icon: typeof Plane }[] = [
+  { partner: 'aviasales', title: 'Flights', text: 'Compare routes and airlines', Icon: Plane },
+  { partner: 'getyourguide', title: 'Experiences', text: 'Tours, activities and day trips', Icon: Compass },
+  { partner: 'discovercars', title: 'Car Rentals', text: 'Pickup options worldwide', Icon: Car },
+  { partner: 'kiwitaxi', title: 'Airport Transfers', text: 'Private and shared rides', Icon: Bus },
+  { partner: 'airalo', title: 'Travel eSIMs', text: 'Stay connected as you travel', Icon: Smartphone },
+];
+
+export function PopularRoutes({ config }: { config: AffiliateConfig }) {
+  if (!isPartnerEnabled('aviasales')) return null;
+  return (
+    <>
+    <section className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-12" aria-labelledby="routes-title">
+      <h2 id="routes-title" className="font-display text-3xl font-semibold text-brand mb-1">
+        Popular routes
+      </h2>
+      <p className="text-sm text-slate-600 mb-5">
+        Flight searches from Canada and beyond. Partner links.
+      </p>
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {ROUTES.map((route) => (
+          <li key={route.code}>
+            <a
+              href={buildTravelpayoutsUrl('aviasales', `https://www.aviasales.com/search/${route.code}`, config)}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="group block h-full rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <img src={route.image} alt="" loading="lazy" className="w-full aspect-[3/1] object-cover" />
+              <span className="flex items-center justify-between gap-2 p-3">
+                <span className="text-sm sm:text-base font-semibold text-brand">{route.name}</span>
+                <ArrowRight className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div className="bg-mist border-y border-slate-200/80 mt-10">
+      <ul className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-5 gap-5">
+        {SERVICES.filter((item) => isPartnerEnabled(item.partner)).map(({ partner, title, text, Icon }) => (
+          <li key={partner} className="flex items-start gap-3">
+            <Icon className="w-6 h-6 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              <span className="block text-sm font-semibold text-brand">{title}</span>
+              <span className="block text-xs text-slate-600">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    </>
+  );
+}
