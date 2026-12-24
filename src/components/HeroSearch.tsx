@@ -93,7 +93,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     : defaultTab;
   const [origin, setOrigin] = useState('YYZ');
   const [destination, setDestination] = useState('LHR');
-  const [cityQuery, setCityQuery] = useState('Amalfi Coast');
+  const [cityQuery, setCityQuery] = useState('Banff');
   const [departDate, setDepartDate] = useState('2027-05-12');
   const [returnDate, setReturnDate] = useState('2027-05-19');
   const [travelers, setTravelers] = useState(2);
@@ -131,7 +131,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         error: null,
         dispatch: {
           tab: 'flights',
-          title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
+          title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
           subtitle: `Depart ${departDate}${returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
           primaryPartner: 'aviasales',
           primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
@@ -186,7 +186,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         dispatch: {
           tab: 'experiences',
           title: `Experiences in ${cleanCity}`,
-          subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveler' : 'travelers'}`,
+          subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
           primaryPartner: 'getyourguide',
           primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
           ...(taxiEnabled
@@ -398,7 +398,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       type="text"
                       value={cityQuery}
                       onChange={(e) => setCityQuery(e.target.value)}
-                      placeholder="e.g., Kyoto, Lisbon, Iceland"
+                      placeholder="e.g., Banff, Niagara Falls, Québec City"
                       className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     />
                   </div>
@@ -441,7 +441,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     htmlFor="traveler-count"
                     className="block text-xs font-medium text-slate-600 mb-1.5"
                   >
-                    Travelers
+                    Travellers
                   </label>
                   <select
                     id="traveler-count"
