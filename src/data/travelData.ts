@@ -117,6 +117,8 @@ export function formatCategoryPhrase(lowercase = true): string {
 }
 
 export const AIRPORT_SUGGESTIONS: AirportSuggestion[] = [
+  { code: 'DXB', city: 'Dubai', country: 'United Arab Emirates' },
+  { code: 'CMB', city: 'Colombo', country: 'Sri Lanka' },
   { code: 'JFK', city: 'New York', country: 'United States' },
   { code: 'LHR', city: 'London', country: 'United Kingdom' },
   { code: 'LIS', city: 'Lisbon', country: 'Portugal' },

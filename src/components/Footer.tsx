@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { AffiliateConfig, DealCategory, PartnerId } from '../types';
 import {
   buildTravelpayoutsUrl,
@@ -23,6 +23,11 @@ interface RouteLink {
 }
 
 const POPULAR_ROUTES: RouteLink[] = [
+  {
+    label: 'Dubai to Colombo Flights',
+    partnerId: 'aviasales',
+    targetUrl: 'https://www.aviasales.com/search/DXB1205CMB19051',
+  },
   {
     label: 'Cheap Flights to Lisbon',
     partnerId: 'aviasales',
@@ -83,7 +88,7 @@ function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: str
       title: 'Privacy Policy',
       paragraphs: [
         'QuickyFlight stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
-        'If you subscribe to weekly fare alerts, your email is used solely for seasonal deal updates. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
+        'This site does not ask for your email address. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
       ],
     },
     terms: {
@@ -101,9 +106,6 @@ export function Footer({
   onSelectCategory,
   onOpenSaved,
 }: FooterProps) {
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [subscribed, setSubscribed] = useState(false);
   const [activeInfo, setActiveInfo] = useState<InfoModalId | null>(null);
 
   const visibleRoutes = POPULAR_ROUTES.filter((route) =>
@@ -127,18 +129,6 @@ export function Footer({
     return () => window.removeEventListener('keydown', handleKey);
   }, [activeInfo]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setError('Enter a valid email address for fare alerts.');
-      return;
-    }
-    setError(null);
-    setSubscribed(true);
-    setEmail('');
-  };
-
   const handleJumpCategory = (category: DealCategory | 'all') => {
     onSelectCategory(category);
     const el = document.getElementById('deals');
@@ -151,60 +141,6 @@ export function Footer({
     <>
       <footer className="bg-brand-dark text-slate-300" aria-label="Site footer">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-14 pb-10">
-          {/* Newsletter band */}
-          <div className="pb-12 mb-12 border-b border-white/20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6">
-              <p className="font-display text-2xl sm:text-3xl font-medium text-white mb-2 [text-wrap:balance]">
-                Weekly flight drops & seasonal guides
-              </p>
-              <p className="text-sm text-slate-400 max-w-lg leading-relaxed">
-                {staysEnabled
-                  ? 'One quiet dispatch each week covering lower shoulder-season airfares, boutique hotel openings, and flexible coastal routes.'
-                  : 'One quiet dispatch each week covering shoulder-season airfare windows and flexible international flight routes.'}
-              </p>
-            </div>
-
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-sm text-emerald-300 bg-emerald-950/50 border border-emerald-800/70 rounded-md px-4 py-3 max-w-md w-full">
-                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>You are subscribed to weekly fare alerts.</span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-2 max-w-md w-full"
-                  noValidate
-                >
-                  <div className="flex flex-col sm:flex-row gap-2.5">
-                    <label htmlFor="alert-email" className="sr-only">
-                      Email address
-                    </label>
-                    <input
-                      id="alert-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="flex-1 h-11 px-3.5 rounded-md bg-brand border border-white/20 text-sm text-white placeholder:text-slate-400 focus:border-white focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="h-11 px-5 rounded-md bg-white text-slate-950 hover:bg-slate-200 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
-                    >
-                      Subscribe
-                    </button>
-                  </div>
-                  {error && (
-                    <p role="alert" className="text-xs text-red-400">
-                      {error}
-                    </p>
-                  )}
-                </form>
-              )}
-            </div>
-          </div>
-
           {/* 4-column SEO navigation & hub architecture */}
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 pb-12 border-b border-white/20">
             <div className="col-span-2 lg:col-span-3 space-y-3">
