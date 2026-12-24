@@ -24,9 +24,24 @@ interface RouteLink {
 
 const POPULAR_ROUTES: RouteLink[] = [
   {
-    label: 'Dubai to Colombo Flights',
+    label: 'Toronto to London Flights',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/DXB1205CMB19051',
+    targetUrl: 'https://www.aviasales.com/search/YYZ1205LHR19051',
+  },
+  {
+    label: 'New York to Paris Flights',
+    partnerId: 'aviasales',
+    targetUrl: 'https://www.aviasales.com/search/JFK1205CDG19051',
+  },
+  {
+    label: 'London to Barcelona Flights',
+    partnerId: 'aviasales',
+    targetUrl: 'https://www.aviasales.com/search/LHR1205BCN19051',
+  },
+  {
+    label: 'Sydney to Tokyo Flights',
+    partnerId: 'aviasales',
+    targetUrl: 'https://www.aviasales.com/search/SYD1205HND19051',
   },
   {
     label: 'Cheap Flights to Lisbon',

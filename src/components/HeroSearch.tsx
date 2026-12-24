@@ -91,8 +91,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const currentTab: SearchTab = visibleTabs.some((t) => t.id === activeTab)
     ? activeTab
     : defaultTab;
-  const [origin, setOrigin] = useState('DXB');
-  const [destination, setDestination] = useState('CMB');
+  const [origin, setOrigin] = useState('YYZ');
+  const [destination, setDestination] = useState('LHR');
   const [cityQuery, setCityQuery] = useState('Amalfi Coast');
   const [departDate, setDepartDate] = useState('2027-05-12');
   const [returnDate, setReturnDate] = useState('2027-05-19');
