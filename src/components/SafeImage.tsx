@@ -23,7 +23,7 @@ export function SafeImage({
         aria-label={alt}
         className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 text-slate-600 p-6 text-center"
       >
-        <Compass className="w-7 h-7 text-cobalt/80" aria-hidden="true" />
+        <Compass className="w-7 h-7 text-brand/80" aria-hidden="true" />
         <span className="text-sm font-medium text-slate-700">
           {fallbackLabel || alt}
         </span>

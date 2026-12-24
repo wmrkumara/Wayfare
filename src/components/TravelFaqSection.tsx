@@ -84,14 +84,14 @@ export function TravelFaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={`${item.id}-panel`}
                   onClick={() => setOpenId(isOpen ? '' : item.id)}
-                  className="w-full py-5 flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded"
+                  className="w-full py-5 flex items-center justify-between gap-6 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                 >
                   <span className="text-base font-medium text-slate-900 leading-snug">
                     {item.question}
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-cobalt' : ''
+                      isOpen ? 'rotate-180 text-brand' : ''
                     }`}
                     aria-hidden="true"
                   />

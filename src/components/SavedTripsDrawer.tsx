@@ -90,7 +90,7 @@ export function SavedTripsDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-sm font-medium text-white bg-cobalt hover:bg-cobalt-dark rounded-md transition-colors cursor-pointer"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-dark rounded-md transition-colors cursor-pointer"
               >
                 Explore Deals
               </button>
@@ -139,7 +139,7 @@ export function SavedTripsDrawer({
                           href={partnerUrl}
                           target="_blank"
                           rel="noopener noreferrer sponsored"
-                          className="text-xs font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1 whitespace-nowrap"
+                          className="text-xs font-medium text-brand hover:text-brand-dark inline-flex items-center gap-1 whitespace-nowrap"
                         >
                           Check live price
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />

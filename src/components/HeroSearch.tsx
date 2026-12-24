@@ -40,27 +40,27 @@ const ALL_SEARCH_TABS: {
     id: 'flights',
     label: 'Flights',
     Icon: Plane,
-    iconBg: 'bg-sky-100',
-    iconColor: 'text-sky-600',
-    activeBorder: 'border-sky-600',
+    iconBg: 'bg-brand/10',
+    iconColor: 'text-brand',
+    activeBorder: 'border-sun',
     isAvailable: () => isPartnerEnabled('aviasales'),
   },
   {
     id: 'stays',
     label: 'Stays',
     Icon: BedDouble,
-    iconBg: 'bg-amber-100',
-    iconColor: 'text-amber-600',
-    activeBorder: 'border-amber-600',
+    iconBg: 'bg-brand/10',
+    iconColor: 'text-brand',
+    activeBorder: 'border-sun',
     isAvailable: () => isPartnerEnabled('hotellook'),
   },
   {
     id: 'experiences',
     label: 'Experiences',
     Icon: Compass,
-    iconBg: 'bg-emerald-100',
-    iconColor: 'text-emerald-600',
-    activeBorder: 'border-emerald-600',
+    iconBg: 'bg-brand/10',
+    iconColor: 'text-brand',
+    activeBorder: 'border-sun',
     isAvailable: () => isPartnerEnabled('getyourguide'),
   },
   {
@@ -72,9 +72,9 @@ const ALL_SEARCH_TABS: {
           ? 'Car Rentals'
           : 'Travel eSIM',
     Icon: Car,
-    iconBg: 'bg-violet-100',
-    iconColor: 'text-violet-600',
-    activeBorder: 'border-violet-600',
+    iconBg: 'bg-brand/10',
+    iconColor: 'text-brand',
+    activeBorder: 'border-sun',
     isAvailable: () =>
       isPartnerEnabled('discovercars') || isPartnerEnabled('airalo'),
   },
@@ -297,7 +297,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
               Curated Travel Search · {categoryPhraseTitle}
             </p>
             <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
-              Plan thoughtful trips with direct partner fares.
+              Plan thoughtful trips with <span className="text-sun">direct partner fares.</span>
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
               Compare live {categoryPhrase} from trusted travel partners in one quiet workspace.
@@ -324,7 +324,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       setDispatch(null);
                       setValidationError(null);
                     }}
-                    className={`group px-3.5 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[46px] ${
+                    className={`group px-3.5 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-h-[46px] ${
                       isActive
                         ? `${tab.activeBorder} text-slate-900`
                         : 'border-transparent text-slate-600 hover:text-slate-900'
@@ -361,7 +361,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                         value={origin}
                         onChange={(e) => setOrigin(e.target.value.toUpperCase())}
                         placeholder="JFK"
-                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                       />
                     </div>
                     <div className="lg:col-span-2">
@@ -379,7 +379,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                         value={destination}
                         onChange={(e) => setDestination(e.target.value.toUpperCase())}
                         placeholder="LIS"
-                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                       />
                     </div>
                   </>
@@ -397,7 +397,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       value={cityQuery}
                       onChange={(e) => setCityQuery(e.target.value)}
                       placeholder="e.g., Kyoto, Lisbon, Iceland"
-                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     />
                   </div>
                 )}
@@ -414,7 +414,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     type="date"
                     value={departDate}
                     onChange={(e) => setDepartDate(e.target.value)}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
 
@@ -430,7 +430,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     type="date"
                     value={returnDate}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
 
@@ -445,7 +445,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     id="traveler-count"
                     value={travelers}
                     onChange={(e) => setTravelers(Number(e.target.value))}
-                    className="w-full h-11 pl-3 pr-8 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 pl-3 pr-8 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
@@ -461,7 +461,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     target={liveSearch.dispatch ? '_blank' : undefined}
                     rel={liveSearch.dispatch ? 'noopener noreferrer sponsored' : undefined}
                     onClick={handleSearchClick}
-                    className="w-full h-11 px-5 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cobalt"
+                    className="w-full h-11 px-5 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
                   >
                     <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Search Deals
@@ -499,7 +499,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                       href={dispatch.primaryUrl}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="px-4 py-2 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap min-h-[40px]"
+                      className="px-4 py-2 rounded-md bg-brand hover:bg-brand-dark text-white text-sm font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap min-h-[40px]"
                     >
                       Open {PARTNER_PROGRAMS[dispatch.primaryPartner].name}
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

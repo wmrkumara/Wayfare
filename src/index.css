@@ -4,8 +4,10 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-cobalt: #0f4c81;
-  --color-cobalt-dark: #0b3a63;
+  --color-brand: #0b3d6e;
+  --color-brand-dark: #072c52;
+  --color-sun: #ffc940;
+  --color-sun-dark: #f2b417;
   --color-mist: #f6f8fa;
   --color-ink: #111827;
 }

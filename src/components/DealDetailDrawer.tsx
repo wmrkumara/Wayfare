@@ -99,7 +99,7 @@ export function DealDetailDrawer({
               {deal.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check
-                    className="w-4 h-4 text-cobalt shrink-0 mt-0.5"
+                    className="w-4 h-4 text-brand shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -123,12 +123,12 @@ export function DealDetailDrawer({
             aria-pressed={isSaved}
             className={`px-3.5 py-2.5 rounded-md border text-sm font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer min-h-[42px] ${
               isSaved
-                ? 'border-cobalt text-cobalt bg-cobalt/5'
+                ? 'border-brand text-brand bg-brand/5'
                 : 'border-slate-300 text-slate-700 hover:bg-slate-50'
             }`}
           >
             <Bookmark
-              className={`w-4 h-4 ${isSaved ? 'fill-cobalt' : ''}`}
+              className={`w-4 h-4 ${isSaved ? 'fill-brand' : ''}`}
               aria-hidden="true"
             />
             {isSaved ? 'Saved' : 'Save'}
@@ -138,7 +138,7 @@ export function DealDetailDrawer({
             href={partnerUrl}
             target="_blank"
             rel="noopener noreferrer sponsored"
-            className="flex-1 px-5 py-2.5 rounded-md bg-cobalt hover:bg-cobalt-dark text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap min-h-[42px]"
+            className="flex-1 px-5 py-2.5 rounded-md bg-brand hover:bg-brand-dark text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap min-h-[42px]"
           >
             Check live price
             <ExternalLink className="w-4 h-4" aria-hidden="true" />

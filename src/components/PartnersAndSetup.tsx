@@ -65,7 +65,7 @@ export function PartnersAndSetup({
               href={`https://app.travelpayouts.com/dashboard?source=${encodeURIComponent(config.marker || '622630')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="text-sm font-medium text-brand hover:text-brand-dark inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               Open Travelpayouts Dashboard
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function PartnersAndSetup({
                         href={buildTravelpayoutsUrl(partner.id, partner.baseUrl, config)}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        className="text-sm font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1"
+                        className="text-sm font-medium text-brand hover:text-brand-dark inline-flex items-center gap-1"
                       >
                         Visit
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function PartnersAndSetup({
                     onChangeConfig({ ...config, marker: e.target.value })
                   }
                   placeholder="622630"
-                  className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                  className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 />
               </div>
 
@@ -189,7 +189,7 @@ export function PartnersAndSetup({
                       onChangeConfig({ ...config, trs: e.target.value })
                     }
                     placeholder="From dashboard link"
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
 
@@ -208,7 +208,7 @@ export function PartnersAndSetup({
                       onChangeConfig({ ...config, subId: e.target.value })
                     }
                     placeholder="wayfare_web"
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
               </div>
@@ -228,7 +228,7 @@ export function PartnersAndSetup({
                     onChangeConfig({ ...config, whiteLabelHost: e.target.value })
                   }
                   placeholder="flights.yourdomain.com"
-                  className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                  className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 />
                 <p className="text-xs text-slate-500 mt-1.5">
                   Leave blank to route flight searches directly through Travelpayouts <span className="font-mono">tp.media</span> tracking links.
@@ -256,7 +256,7 @@ export function PartnersAndSetup({
                       onChange={(e) =>
                         handlePartnerSelect(e.target.value as PartnerId)
                       }
-                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     >
                       {PARTNER_LIST.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -278,7 +278,7 @@ export function PartnersAndSetup({
                       type="url"
                       value={customTargetUrl}
                       onChange={(e) => setCustomTargetUrl(e.target.value)}
-                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/20"
+                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     />
                   </div>
                 </div>
@@ -291,7 +291,7 @@ export function PartnersAndSetup({
                     <button
                       type="button"
                       onClick={() => handleCopy(generatedLink, 'deep-link')}
-                      className="px-3 py-1.5 text-xs font-medium text-white bg-cobalt hover:bg-cobalt-dark rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer min-h-[36px]"
+                      className="px-3 py-1.5 text-xs font-medium text-white bg-brand hover:bg-brand-dark rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer min-h-[36px]"
                     >
                       {copiedKey === 'deep-link' ? (
                         <>
@@ -326,7 +326,7 @@ export function PartnersAndSetup({
                   <button
                     type="button"
                     onClick={() => handleCopy(widgetSnippet, 'widget')}
-                    className="text-xs font-medium text-cobalt hover:text-cobalt-dark inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="text-xs font-medium text-brand hover:text-brand-dark inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     {copiedKey === 'widget' ? (
                       <>

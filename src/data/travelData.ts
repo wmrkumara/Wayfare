@@ -108,7 +108,7 @@ export function getEnabledPartners(): PartnerProgram[] {
 
 export function formatCategoryPhrase(lowercase = true): string {
   const labels = getEnabledPartners().map((p) =>
-    lowercase ? p.category.toLowerCase() : p.category,
+    lowercase ? p.category.toLowerCase().replace('esim', 'eSIM') : p.category,
   );
   if (labels.length === 0) return lowercase ? 'travel deals' : 'Travel Deals';
   if (labels.length === 1) return labels[0];

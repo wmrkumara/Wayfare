@@ -149,10 +149,10 @@ export function Footer({
 
   return (
     <>
-      <footer className="bg-slate-950 text-slate-300" aria-label="Site footer">
+      <footer className="bg-brand-dark text-slate-300" aria-label="Site footer">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-14 pb-10">
           {/* Newsletter band */}
-          <div className="pb-12 mb-12 border-b border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="pb-12 mb-12 border-b border-white/20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <p className="font-display text-2xl sm:text-3xl font-medium text-white mb-2 [text-wrap:balance]">
                 Weekly flight drops & seasonal guides
@@ -186,7 +186,7 @@ export function Footer({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="flex-1 h-11 px-3.5 rounded-md bg-slate-900 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:border-white focus:outline-none"
+                      className="flex-1 h-11 px-3.5 rounded-md bg-brand border border-white/20 text-sm text-white placeholder:text-slate-400 focus:border-white focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -206,7 +206,7 @@ export function Footer({
           </div>
 
           {/* 4-column SEO navigation & hub architecture */}
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 pb-12 border-b border-slate-800">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 pb-12 border-b border-white/20">
             <div className="col-span-2 lg:col-span-3 space-y-3">
               <p className="font-display text-2xl font-medium text-white">
                 QuickyFlight
@@ -214,7 +214,7 @@ export function Footer({
               <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
                 Independent travel curation connecting you directly to trusted providers for {categoryPhrase}.
               </p>
-              <p className="text-xs text-slate-500 pt-1">
+              <p className="text-xs text-slate-400 pt-1">
                 Editorial picks updated seasonally · Worldwide routes
               </p>
             </div>
@@ -378,7 +378,7 @@ export function Footer({
                     Affiliate Disclosure
                   </button>
                 </li>
-                <li className="flex items-center gap-3 pt-0.5 text-slate-500">
+                <li className="flex items-center gap-3 pt-0.5 text-slate-400">
                   <button
                     type="button"
                     onClick={() => setActiveInfo('privacy')}
@@ -401,10 +401,10 @@ export function Footer({
 
           {/* Concise SEO summary & legal disclosure */}
           <div className="pt-8 space-y-4">
-            <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
+            <p className="text-xs text-slate-400 leading-relaxed max-w-4xl">
               QuickyFlight helps independent travelers compare live {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
             </p>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
               <p>
                 Disclosure: Some links on QuickyFlight are partner links. We may earn a small commission if you book through them, at no additional cost to you.
               </p>
@@ -452,7 +452,7 @@ export function Footer({
               <button
                 type="button"
                 onClick={() => setActiveInfo(null)}
-                className="px-4 py-2 text-sm font-medium text-white bg-cobalt hover:bg-cobalt-dark rounded-md transition-colors cursor-pointer"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-dark rounded-md transition-colors cursor-pointer"
               >
                 Close
               </button>

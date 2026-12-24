@@ -32,10 +32,10 @@ const FILTER_OPTIONS: {
   iconColor: string;
 }[] = [
   { id: 'all', label: 'All Deals', Icon: Sparkles, iconColor: 'text-slate-600' },
-  { id: 'flights', label: 'Flights', Icon: Plane, iconColor: 'text-sky-600' },
-  { id: 'stays', label: 'Stays', Icon: BedDouble, iconColor: 'text-amber-600' },
-  { id: 'experiences', label: 'Experiences', Icon: Compass, iconColor: 'text-emerald-600' },
-  { id: 'essentials', label: 'Cars & Transfers', Icon: Car, iconColor: 'text-violet-600' },
+  { id: 'flights', label: 'Flights', Icon: Plane, iconColor: 'text-brand' },
+  { id: 'stays', label: 'Stays', Icon: BedDouble, iconColor: 'text-brand' },
+  { id: 'experiences', label: 'Experiences', Icon: Compass, iconColor: 'text-brand' },
+  { id: 'essentials', label: 'Cars & Transfers', Icon: Car, iconColor: 'text-brand' },
 ];
 
 export function DealsSection({
@@ -97,7 +97,7 @@ export function DealsSection({
                     key={option.id}
                     type="button"
                     onClick={() => onCategoryChange(option.id)}
-                    className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[38px] ${
+                    className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-h-[38px] ${
                       isActive
                         ? 'bg-white text-slate-900 shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
@@ -140,7 +140,7 @@ export function DealsSection({
                       onSelectDeal(deal);
                     }
                   }}
-                  className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-100 mb-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+                  className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-100 mb-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <SafeImage
                     src={deal.imageUrl}
@@ -163,14 +163,14 @@ export function DealsSection({
                     onClick={() => onToggleSave(deal.id)}
                     aria-label={isSaved ? `Remove ${deal.title} from saved trips` : `Save ${deal.title}`}
                     aria-pressed={isSaved}
-                    className={`p-1.5 -m-1.5 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ${
+                    className={`p-1.5 -m-1.5 rounded-md transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                       isSaved
-                        ? 'text-cobalt'
+                        ? 'text-brand'
                         : 'text-slate-400 hover:text-slate-800'
                     }`}
                   >
                     <Bookmark
-                      className={`w-4 h-4 ${isSaved ? 'fill-cobalt' : ''}`}
+                      className={`w-4 h-4 ${isSaved ? 'fill-brand' : ''}`}
                       aria-hidden="true"
                     />
                   </button>
@@ -179,9 +179,9 @@ export function DealsSection({
                 <button
                   type="button"
                   onClick={() => onSelectDeal(deal)}
-                  className="text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded"
+                  className="text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded"
                 >
-                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-cobalt transition-colors leading-snug">
+                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-brand transition-colors leading-snug">
                     {deal.title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-1 leading-relaxed">
@@ -198,7 +198,7 @@ export function DealsSection({
                     href={partnerUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="px-3.5 py-2 text-sm font-medium text-cobalt hover:text-white bg-transparent hover:bg-cobalt border border-cobalt/30 hover:border-cobalt rounded-md inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
+                    className="px-3.5 py-2 text-sm font-medium text-brand hover:text-white bg-transparent hover:bg-brand border border-brand/30 hover:border-brand rounded-md inline-flex items-center gap-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
                   >
                     Check live price
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

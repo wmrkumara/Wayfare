@@ -105,7 +105,7 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
                     rel="noopener noreferrer sponsored"
                     className={`text-sm font-medium inline-flex items-center gap-1 whitespace-nowrap ${
                       link.primary
-                        ? 'text-cobalt hover:text-cobalt-dark'
+                        ? 'text-brand hover:text-brand-dark'
                         : 'text-slate-700 hover:text-slate-900'
                     }`}
                   >
@@ -152,7 +152,7 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
                           rel="noopener noreferrer sponsored"
                           className={`text-sm font-medium inline-flex items-center gap-1 whitespace-nowrap ${
                             link.primary
-                              ? 'text-cobalt hover:text-cobalt-dark'
+                              ? 'text-brand hover:text-brand-dark'
                               : 'text-slate-700 hover:text-slate-900'
                           }`}
                         >
