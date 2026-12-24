@@ -1,5 +1,5 @@
 {
-  "name": "Wayfare Travel",
+  "name": "QuickyFlight",
   "description": "A curated travel affiliate site powered by Travelpayouts with live flight, tour, car, and eSIM search links.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -62,11 +62,11 @@ function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: str
 
   return {
     about: {
-      title: 'About Wayfare',
+      title: 'About QuickyFlight',
       paragraphs: [
         onlyFlights
-          ? 'Wayfare is an independent flight discovery guide curated to help travelers compare international airfares and seasonal routes without clutter.'
-          : `Wayfare is an independent travel discovery guide curated to help travelers compare ${phrase} without clutter.`,
+          ? 'QuickyFlight is an independent flight discovery guide curated to help travelers compare international airfares and seasonal routes without clutter.'
+          : `QuickyFlight is an independent travel discovery guide curated to help travelers compare ${phrase} without clutter.`,
         'We focus on shoulder-season routes and direct handoffs to trusted booking providers so you always complete your reservation with full fare, baggage, and cancellation visibility.',
       ],
     },
@@ -74,22 +74,22 @@ function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: str
       title: 'Affiliate Disclosure',
       paragraphs: [
         onlyFlights
-          ? 'Some links on Wayfare are partner links. When you click through and complete a flight booking, Wayfare may earn a small referral commission at zero extra cost to you.'
-          : `Some links on Wayfare are partner links. When you click through and complete a booking covering ${phrase}, Wayfare may earn a small referral commission at zero extra cost to you.`,
+          ? 'Some links on QuickyFlight are partner links. When you click through and complete a flight booking, QuickyFlight may earn a small referral commission at zero extra cost to you.'
+          : `Some links on QuickyFlight are partner links. When you click through and complete a booking covering ${phrase}, QuickyFlight may earn a small referral commission at zero extra cost to you.`,
         'Editorial picks and destination guides are organized around route value, seasonality, and traveler utility. Final prices, taxes, and booking policies are always controlled by the destination provider.',
       ],
     },
     privacy: {
       title: 'Privacy Policy',
       paragraphs: [
-        'Wayfare stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
+        'QuickyFlight stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
         'If you subscribe to weekly fare alerts, your email is used solely for seasonal deal updates. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
       ],
     },
     terms: {
       title: 'Terms of Use',
       paragraphs: [
-        'Wayfare provides informational travel planning content and comparison links. We do not issue airline tickets or process travel payments directly.',
+        'QuickyFlight provides informational travel planning content and comparison links. We do not issue airline tickets or process travel payments directly.',
         'Live availability, ticket pricing, baggage rules, and cancellation windows are always confirmed directly on the partner checkout page.',
       ],
     },
@@ -209,7 +209,7 @@ export function Footer({
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10 pb-12 border-b border-slate-800">
             <div className="col-span-2 lg:col-span-3 space-y-3">
               <p className="font-display text-2xl font-medium text-white">
-                Wayfare
+                QuickyFlight
               </p>
               <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
                 Independent travel curation connecting you directly to trusted providers for {categoryPhrase}.
@@ -336,7 +336,7 @@ export function Footer({
             </nav>
 
             <nav
-              aria-label="Wayfare company and policies"
+              aria-label="QuickyFlight company and policies"
               className="lg:col-span-3 space-y-3 text-sm"
             >
               <p className="font-semibold text-white">Plan & Trust</p>
@@ -366,7 +366,7 @@ export function Footer({
                     onClick={() => setActiveInfo('about')}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
-                    About Wayfare
+                    About QuickyFlight
                   </button>
                 </li>
                 <li>
@@ -402,13 +402,13 @@ export function Footer({
           {/* Concise SEO summary & legal disclosure */}
           <div className="pt-8 space-y-4">
             <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
-              Wayfare helps independent travelers compare live {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
+              QuickyFlight helps independent travelers compare live {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
               <p>
-                Disclosure: Some links on Wayfare are partner links. We may earn a small commission if you book through them, at no additional cost to you.
+                Disclosure: Some links on QuickyFlight are partner links. We may earn a small commission if you book through them, at no additional cost to you.
               </p>
-              <p className="whitespace-nowrap">© {new Date().getFullYear()} Wayfare</p>
+              <p className="whitespace-nowrap">© {new Date().getFullYear()} QuickyFlight</p>
             </div>
           </div>
         </div>

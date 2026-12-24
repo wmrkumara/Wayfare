@@ -21,11 +21,11 @@ function buildFaqItems(): FaqItem[] {
     {
       id: 'faq-how',
       question: onlyFlights
-        ? 'How does Wayfare find flight deals?'
-        : `How does Wayfare compare ${phrase}?`,
+        ? 'How does QuickyFlight find flight deals?'
+        : `How does QuickyFlight compare ${phrase}?`,
       answer: onlyFlights
-        ? 'Wayfare connects directly to our flight comparison partner so you can check live fares across airlines and travel agencies and book straight with your chosen provider.'
-        : `Wayfare connects directly to trusted partners covering ${phrase}. Pick a route or curated deal and compare live availability straight with the booking provider.`,
+        ? 'QuickyFlight connects directly to our flight comparison partner so you can check live fares across airlines and travel agencies and book straight with your chosen provider.'
+        : `QuickyFlight connects directly to trusted partners covering ${phrase}. Pick a route or curated deal and compare live availability straight with the booking provider.`,
     },
     {
       id: 'faq-timing',
@@ -35,9 +35,9 @@ function buildFaqItems(): FaqItem[] {
     },
     {
       id: 'faq-pricing',
-      question: 'Are prices confirmed on Wayfare or the booking partner?',
+      question: 'Are prices confirmed on QuickyFlight or the booking partner?',
       answer:
-        'Wayfare does not show fixed ticket prices. Live seat availability, baggage allowances, taxes, and final checkout totals are always confirmed directly on the booking partner page.',
+        'QuickyFlight does not show fixed ticket prices. Live seat availability, baggage allowances, taxes, and final checkout totals are always confirmed directly on the booking partner page.',
     },
     {
       id: 'faq-save',
@@ -48,7 +48,7 @@ function buildFaqItems(): FaqItem[] {
     },
     {
       id: 'faq-cost',
-      question: 'Does booking through Wayfare cost extra?',
+      question: 'Does booking through QuickyFlight cost extra?',
       answer:
         'No. You pay the exact rate listed by the provider. Some outbound links are partner links, meaning we may earn a small commission at no additional cost to you.',
     },

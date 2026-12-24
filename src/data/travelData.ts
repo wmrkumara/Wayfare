@@ -17,7 +17,7 @@ export const HERO_IMAGE_URL = heroAmalfiImg;
 
 export const DEFAULT_AFFILIATE_CONFIG: AffiliateConfig = {
   marker: '248288', // Travelpayouts partner ID
-  trs: '622630', // project ID (TopGoviya until Wayfare has its own project)
+  trs: '622630', // project ID (TopGoviya until QuickyFlight has its own project)
   subId: 'wayfare_web',
   whiteLabelHost: '',
 };
