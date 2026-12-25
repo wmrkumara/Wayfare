@@ -38,6 +38,8 @@ const AIRPORT_NOT_FOUND =
 
 const FIELD_CLASS =
   'w-full h-11 px-3 rounded-md border bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed';
+const SEARCH_BUTTON_CLASS =
+  'w-full h-11 px-3 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand';
 const LABEL_CLASS = 'block text-xs font-medium text-slate-600 mb-1.5';
 
 const ALL_SEARCH_TABS: {
@@ -262,10 +264,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const errors = searched ? liveSearch.errors : {};
   const dispatch = searched ? liveSearch.dispatch : null;
 
-  const handleSearchClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const showProblems = () => {
     setSearched(true);
-    if (liveSearch.dispatch) return;
-    e.preventDefault();
     const firstProblem = Object.keys(liveSearch.errors)[0];
     if (firstProblem) document.getElementById(firstProblem)?.focus();
   };
@@ -287,6 +287,13 @@ export function HeroSearch({ config }: HeroSearchProps) {
         {errors[id]}
       </p>
     );
+
+  const searchButtonText = (
+    <>
+      <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+      Search Deals
+    </>
+  );
 
   // Shows the visitor which airport we understood, e.g. "delhi" becomes "Delhi (DEL)".
   const showAirport = (typed: string, setTyped: (text: string) => void) => {
@@ -503,17 +510,24 @@ export function HeroSearch({ config }: HeroSearchProps) {
 
                 {/* The top margin lines the button up with the fields, below their labels. */}
                 <div className="sm:col-span-2 lg:col-span-1 lg:mt-[22px]">
-                  <a
-                    href={liveSearch.dispatch?.primaryUrl ?? '#search'}
-                    target={liveSearch.dispatch ? '_blank' : undefined}
-                    rel={liveSearch.dispatch ? 'noopener noreferrer sponsored' : undefined}
-                    data-qf-search
-                    onClick={handleSearchClick}
-                    className="w-full h-11 px-3 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
-                  >
-                    <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Search Deals
-                  </a>
+                  {/* A search with a mistake must be a button, not a link: the Travelpayouts Drive script
+                      takes over partner links and would send the visitor to the previous search. */}
+                  {liveSearch.dispatch ? (
+                    <a
+                      href={liveSearch.dispatch.primaryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      data-qf-search
+                      onClick={() => setSearched(true)}
+                      className={SEARCH_BUTTON_CLASS}
+                    >
+                      {searchButtonText}
+                    </a>
+                  ) : (
+                    <button type="button" onClick={showProblems} className={SEARCH_BUTTON_CLASS}>
+                      {searchButtonText}
+                    </button>
+                  )}
                 </div>
               </div>
 
