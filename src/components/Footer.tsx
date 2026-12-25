@@ -308,6 +308,11 @@ export function Footer({
                   </button>
                 </li>
                 <li>
+                  <a href="/blog/" className="hover:text-white transition-colors">
+                    Travel guides
+                  </a>
+                </li>
+                <li>
                   <a href="#faq" className="hover:text-white transition-colors">
                     Travel Booking FAQ
                   </a>
