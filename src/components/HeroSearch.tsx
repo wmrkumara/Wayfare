@@ -11,8 +11,8 @@ import {
   Search,
 } from 'lucide-react';
 import type { AffiliateConfig, SearchDispatch, SearchTab } from '../types';
+import { AIRPORTS, airportLabel, findAirport, isSameCity } from '../data/airports';
 import {
-  AIRPORT_SUGGESTIONS,
   buildAviasalesSearchUrl,
   buildTravelpayoutsUrl,
   formatCategoryPhrase,
@@ -20,13 +20,25 @@ import {
   isPartnerEnabled,
   PARTNER_PROGRAMS,
 } from '../data/travelData';
-import { DEPART_DATE, RETURN_DATE } from '../data/tripDates';
+import { checkDates, DEPART_DATE, firstDate, lastDate, RETURN_DATE } from '../data/tripDates';
 import { SafeImage } from './SafeImage';
 import heroImg from '../assets/images/hero_rockies.jpg';
 
 interface HeroSearchProps {
   config: AffiliateConfig;
 }
+
+/** Messages by the id of the field they belong to. */
+type FieldErrors = Partial<
+  Record<'flight-origin' | 'flight-dest' | 'depart-date' | 'return-date' | 'city-destination', string>
+>;
+
+const AIRPORT_NOT_FOUND =
+  'We could not find that airport. Try a large city nearby, such as Toronto or Delhi.';
+
+const FIELD_CLASS =
+  'w-full h-11 px-3 rounded-md border bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed';
+const LABEL_CLASS = 'block text-xs font-medium text-slate-600 mb-1.5';
 
 const ALL_SEARCH_TABS: {
   id: SearchTab;
@@ -92,49 +104,48 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const currentTab: SearchTab = visibleTabs.some((t) => t.id === activeTab)
     ? activeTab
     : defaultTab;
-  const [origin, setOrigin] = useState('YYZ');
-  const [destination, setDestination] = useState('LHR');
+  const [origin, setOrigin] = useState('Toronto (YYZ)');
+  const [destination, setDestination] = useState('London Heathrow (LHR)');
   const [cityQuery, setCityQuery] = useState('Banff');
   const [departDate, setDepartDate] = useState(DEPART_DATE);
   const [returnDate, setReturnDate] = useState(RETURN_DATE);
   const [travelers, setTravelers] = useState(2);
   const [oneWay, setOneWay] = useState(false);
   const isOneWay = currentTab === 'flights' && oneWay;
-  const [dispatch, setDispatch] = useState<SearchDispatch | null>(null);
+  // Messages and the result box appear after a search and clear when the form is edited.
+  const [searched, setSearched] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
-  const [validationError, setValidationError] = useState<string | null>(null);
 
-  const buildSearchResult = (): { dispatch: SearchDispatch | null; error: string | null } => {
+  const buildSearchResult = (): { dispatch: SearchDispatch | null; errors: FieldErrors } => {
     if (currentTab === 'flights') {
-      const cleanOrigin = origin.trim().toUpperCase().slice(0, 3);
-      const cleanDest = destination.trim().toUpperCase().slice(0, 3);
-      if (cleanOrigin.length < 3 || cleanDest.length < 3) {
-        return {
-          dispatch: null,
-          error: 'Enter valid 3-letter airport codes for origin and destination.',
-        };
+      const from = findAirport(origin);
+      const to = findAirport(destination);
+      const dates = checkDates(departDate, isOneWay ? null : returnDate);
+      const errors: FieldErrors = {};
+      if (!from) errors['flight-origin'] = AIRPORT_NOT_FOUND;
+      if (!to) errors['flight-dest'] = AIRPORT_NOT_FOUND;
+      if (from && to && isSameCity(from, to)) {
+        errors['flight-dest'] = 'Please choose two different cities.';
       }
-      if (cleanOrigin === cleanDest) {
-        return {
-          dispatch: null,
-          error: 'Origin and destination airports must be different.',
-        };
-      }
+      if (dates.depart) errors['depart-date'] = dates.depart;
+      if (dates.return) errors['return-date'] = dates.return;
+      if (!from || !to || Object.keys(errors).length > 0) return { dispatch: null, errors };
+
       const rawAviasales = buildAviasalesSearchUrl(
-        cleanOrigin,
-        cleanDest,
+        from.code,
+        to.code,
         departDate,
         isOneWay ? '' : returnDate,
         travelers,
       );
       const hotellookEnabled = isPartnerEnabled('hotellook');
-      const rawHotellook = `https://search.hotellook.com/?destination=${encodeURIComponent(cleanDest)}`;
+      const rawHotellook = `https://search.hotellook.com/?destination=${encodeURIComponent(to.code)}`;
 
       return {
-        error: null,
+        errors: {},
         dispatch: {
           tab: 'flights',
-          title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
+          title: `${airportLabel(from)} to ${airportLabel(to)} · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
           subtitle: `Depart ${departDate}${!isOneWay && returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
           primaryPartner: 'aviasales',
           primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
@@ -153,7 +164,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     if (!cleanCity) {
       return {
         dispatch: null,
-        error: 'Enter a city, island, or country to search partner inventory.',
+        errors: { 'city-destination': 'Please enter a city, island or country.' },
       };
     }
 
@@ -162,7 +173,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
       const tourEnabled = isPartnerEnabled('getyourguide');
       const rawTour = `https://www.klook.com/search/result/?query=${encodeURIComponent(cleanCity)}`;
       return {
-        error: null,
+        errors: {},
         dispatch: {
           tab: 'stays',
           title: `Stays in ${cleanCity} · ${travelers} ${travelers === 1 ? 'guest' : 'guests'}`,
@@ -185,7 +196,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
       const taxiEnabled = isPartnerEnabled('kiwitaxi');
       const rawTaxi = `https://kiwitaxi.com/search?q=${encodeURIComponent(cleanCity)}`;
       return {
-        error: null,
+        errors: {},
         dispatch: {
           tab: 'experiences',
           title: `Experiences in ${cleanCity}`,
@@ -209,7 +220,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
       const rawCar = `https://www.economybookings.com/`;
       const rawEsim = 'https://www.airalo.com';
       return {
-        error: null,
+        errors: {},
         dispatch: {
           tab: 'essentials',
           title: esimEnabled
@@ -232,7 +243,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     if (esimEnabled) {
       const rawEsim = 'https://www.airalo.com';
       return {
-        error: null,
+        errors: {},
         dispatch: {
           tab: 'essentials',
           title: `Travel eSIMs for ${cleanCity}`,
@@ -243,31 +254,44 @@ export function HeroSearch({ config }: HeroSearchProps) {
       };
     }
 
-    return { dispatch: null, error: null };
+    return { dispatch: null, errors: {} };
   };
 
   const liveSearch = buildSearchResult();
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (liveSearch.error || !liveSearch.dispatch) {
-      setValidationError(liveSearch.error);
-      setDispatch(null);
-      return;
-    }
-    setValidationError(null);
-    setDispatch(liveSearch.dispatch);
-  };
+  const errors = searched ? liveSearch.errors : {};
+  const dispatch = searched ? liveSearch.dispatch : null;
 
   const handleSearchClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (liveSearch.error || !liveSearch.dispatch) {
-      e.preventDefault();
-      setValidationError(liveSearch.error);
-      setDispatch(null);
-      return;
-    }
-    setValidationError(null);
-    setDispatch(liveSearch.dispatch);
+    setSearched(true);
+    if (liveSearch.dispatch) return;
+    e.preventDefault();
+    const firstProblem = Object.keys(liveSearch.errors)[0];
+    if (firstProblem) document.getElementById(firstProblem)?.focus();
+  };
+
+  const fieldProps = (id: keyof FieldErrors) => ({
+    id,
+    'aria-invalid': Boolean(errors[id]),
+    'aria-describedby': errors[id] ? `${id}-error` : undefined,
+    className: `${FIELD_CLASS} ${
+      errors[id]
+        ? 'border-red-700 focus:border-red-700 focus:ring-red-700/20'
+        : 'border-slate-300 focus:border-brand focus:ring-brand/20'
+    }`,
+  });
+
+  const fieldError = (id: keyof FieldErrors) =>
+    errors[id] && (
+      <p id={`${id}-error`} className="mt-1.5 text-sm leading-snug text-red-700 font-medium">
+        {errors[id]}
+      </p>
+    );
+
+  // Shows the visitor which airport we understood, e.g. "delhi" becomes "Delhi (DEL)".
+  const showAirport = (typed: string, setTyped: (text: string) => void) => {
+    const airport = findAirport(typed);
+    if (airport) setTyped(airportLabel(airport));
   };
 
   const handleCopy = async (url: string) => {
@@ -326,8 +350,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     aria-selected={isActive}
                     onClick={() => {
                       setActiveTab(tab.id);
-                      setDispatch(null);
-                      setValidationError(null);
+                      setSearched(false);
                     }}
                     className={`group px-3.5 py-2.5 text-sm font-medium border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand min-h-[46px] ${
                       isActive
@@ -347,7 +370,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
               })}
             </div>
 
-            <form onSubmit={handleSearch} className="p-4 sm:p-5">
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              onChange={() => setSearched(false)}
+              className="p-4 sm:p-5"
+            >
               {currentTab === 'flights' && (
                 <fieldset className="flex gap-6 mb-3">
                   <legend className="sr-only">Trip type</legend>
@@ -363,10 +390,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                         type="radio"
                         name="trip-type"
                         checked={oneWay === option.value}
-                        onChange={() => {
-                          setOneWay(option.value);
-                          setDispatch(null);
-                        }}
+                        onChange={() => setOneWay(option.value)}
                         className="w-4 h-4 accent-brand"
                       />
                       {option.label}
@@ -374,110 +398,100 @@ export function HeroSearch({ config }: HeroSearchProps) {
                   ))}
                 </fieldset>
               )}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1.45fr_.95fr_.95fr_.9fr_1.05fr] gap-3 items-start">
                 {currentTab === 'flights' ? (
                   <>
-                    <div className="lg:col-span-2">
-                      <label
-                        htmlFor="flight-origin"
-                        className="block text-xs font-medium text-slate-600 mb-1.5"
-                      >
-                        From (IATA)
+                    <div>
+                      <label htmlFor="flight-origin" className={LABEL_CLASS}>
+                        From
                       </label>
                       <input
-                        id="flight-origin"
+                        {...fieldProps('flight-origin')}
                         type="text"
-                        list="airport-codes"
-                        maxLength={3}
+                        list="airports"
+                        autoComplete="off"
                         value={origin}
-                        onChange={(e) => setOrigin(e.target.value.toUpperCase())}
-                        placeholder="YYZ"
-                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                        onChange={(e) => setOrigin(e.target.value)}
+                        onFocus={(e) => e.target.select()}
+                        onBlur={() => showAirport(origin, setOrigin)}
+                        placeholder="City or airport"
                       />
+                      {fieldError('flight-origin')}
                     </div>
-                    <div className="lg:col-span-2">
-                      <label
-                        htmlFor="flight-dest"
-                        className="block text-xs font-medium text-slate-600 mb-1.5"
-                      >
-                        To (IATA)
+                    <div>
+                      <label htmlFor="flight-dest" className={LABEL_CLASS}>
+                        To
                       </label>
                       <input
-                        id="flight-dest"
+                        {...fieldProps('flight-dest')}
                         type="text"
-                        list="airport-codes"
-                        maxLength={3}
+                        list="airports"
+                        autoComplete="off"
                         value={destination}
-                        onChange={(e) => setDestination(e.target.value.toUpperCase())}
-                        placeholder="LIS"
-                        className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                        onChange={(e) => setDestination(e.target.value)}
+                        onFocus={(e) => e.target.select()}
+                        onBlur={() => showAirport(destination, setDestination)}
+                        placeholder="City or airport"
                       />
+                      {fieldError('flight-dest')}
                     </div>
                   </>
                 ) : (
-                  <div className="sm:col-span-2 lg:col-span-4">
-                    <label
-                      htmlFor="city-destination"
-                      className="block text-xs font-medium text-slate-600 mb-1.5"
-                    >
+                  <div className="sm:col-span-2">
+                    <label htmlFor="city-destination" className={LABEL_CLASS}>
                       Destination or Country
                     </label>
                     <input
-                      id="city-destination"
+                      {...fieldProps('city-destination')}
                       type="text"
                       value={cityQuery}
                       onChange={(e) => setCityQuery(e.target.value)}
                       placeholder="e.g., Banff, Niagara Falls, Québec City"
-                      className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     />
+                    {fieldError('city-destination')}
                   </div>
                 )}
 
-                <div className="lg:col-span-2">
-                  <label
-                    htmlFor="depart-date"
-                    className="block text-xs font-medium text-slate-600 mb-1.5"
-                  >
+                <div>
+                  <label htmlFor="depart-date" className={LABEL_CLASS}>
                     {currentTab === 'stays' ? 'Check-in' : 'Depart'}
                   </label>
                   <input
-                    id="depart-date"
+                    {...fieldProps('depart-date')}
                     type="date"
                     value={departDate}
+                    min={firstDate()}
+                    max={lastDate()}
                     onChange={(e) => setDepartDate(e.target.value)}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
+                  {fieldError('depart-date')}
                 </div>
 
-                <div className="lg:col-span-2">
-                  <label
-                    htmlFor="return-date"
-                    className="block text-xs font-medium text-slate-600 mb-1.5"
-                  >
+                <div>
+                  <label htmlFor="return-date" className={LABEL_CLASS}>
                     {currentTab === 'stays' ? 'Check-out' : 'Return'}
                   </label>
                   <input
-                    id="return-date"
+                    {...fieldProps('return-date')}
                     type="date"
                     value={isOneWay ? '' : returnDate}
                     disabled={isOneWay}
+                    min={departDate || firstDate()}
+                    max={lastDate()}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className="disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
+                  {fieldError('return-date')}
                 </div>
 
-                <div className="lg:col-span-2">
-                  <label
-                    htmlFor="traveler-count"
-                    className="block text-xs font-medium text-slate-600 mb-1.5"
-                  >
+                <div>
+                  <label htmlFor="traveler-count" className={LABEL_CLASS}>
                     Travellers
                   </label>
                   <select
                     id="traveler-count"
                     value={travelers}
                     onChange={(e) => setTravelers(Number(e.target.value))}
-                    className="w-full h-11 pl-3 pr-8 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
@@ -487,14 +501,15 @@ export function HeroSearch({ config }: HeroSearchProps) {
                   </select>
                 </div>
 
-                <div className="sm:col-span-2 lg:col-span-2">
+                {/* The top margin lines the button up with the fields, below their labels. */}
+                <div className="sm:col-span-2 lg:col-span-1 lg:mt-[22px]">
                   <a
                     href={liveSearch.dispatch?.primaryUrl ?? '#search'}
                     target={liveSearch.dispatch ? '_blank' : undefined}
                     rel={liveSearch.dispatch ? 'noopener noreferrer sponsored' : undefined}
                     data-qf-search
                     onClick={handleSearchClick}
-                    className="w-full h-11 px-5 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
+                    className="w-full h-11 px-3 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
                   >
                     <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                     Search Deals
@@ -502,19 +517,13 @@ export function HeroSearch({ config }: HeroSearchProps) {
                 </div>
               </div>
 
-              <datalist id="airport-codes">
-                {AIRPORT_SUGGESTIONS.map((item) => (
-                  <option key={item.code} value={item.code}>
-                    {item.city}, {item.country}
+              <datalist id="airports">
+                {AIRPORTS.map((item) => (
+                  <option key={item.code} value={airportLabel(item)}>
+                    {item.country}
                   </option>
                 ))}
               </datalist>
-
-              {validationError && (
-                <p role="alert" className="mt-3 text-sm text-red-700 font-medium">
-                  {validationError}
-                </p>
-              )}
 
               {dispatch && (
                 <div className="mt-4 pt-4 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">

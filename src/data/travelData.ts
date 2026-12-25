@@ -1,6 +1,5 @@
 import type {
   AffiliateConfig,
-  AirportSuggestion,
   DestinationGuide,
   PartnerId,
   PartnerProgram,
@@ -116,27 +115,6 @@ export function formatCategoryPhrase(lowercase = true): string {
   if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
   return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
 }
-
-export const AIRPORT_SUGGESTIONS: AirportSuggestion[] = [
-  { code: 'YYZ', city: 'Toronto', country: 'Canada' },
-  { code: 'YVR', city: 'Vancouver', country: 'Canada' },
-  { code: 'YUL', city: 'Montreal', country: 'Canada' },
-  { code: 'SYD', city: 'Sydney', country: 'Australia' },
-  { code: 'DXB', city: 'Dubai', country: 'United Arab Emirates' },
-  { code: 'CMB', city: 'Colombo', country: 'Sri Lanka' },
-  { code: 'JFK', city: 'New York', country: 'United States' },
-  { code: 'LHR', city: 'London', country: 'United Kingdom' },
-  { code: 'LIS', city: 'Lisbon', country: 'Portugal' },
-  { code: 'NAP', city: 'Naples / Amalfi', country: 'Italy' },
-  { code: 'KIX', city: 'Kyoto / Osaka', country: 'Japan' },
-  { code: 'HND', city: 'Tokyo', country: 'Japan' },
-  { code: 'KEF', city: 'Reykjavik', country: 'Iceland' },
-  { code: 'JTR', city: 'Santorini', country: 'Greece' },
-  { code: 'ZRH', city: 'Zurich / Alps', country: 'Switzerland' },
-  { code: 'CDG', city: 'Paris', country: 'France' },
-  { code: 'BCN', city: 'Barcelona', country: 'Spain' },
-  { code: 'SIN', city: 'Singapore', country: 'Singapore' },
-];
 
 export const TRAVEL_DEALS: TravelDeal[] = [
   {
@@ -341,9 +319,6 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
 ];
 
 export function formatShortDate(isoDate: string): string {
-  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
-    return '0106';
-  }
   const [, month, day] = isoDate.split('-');
   return `${day}${month}`;
 }
