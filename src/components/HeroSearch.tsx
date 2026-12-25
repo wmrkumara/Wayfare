@@ -98,6 +98,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const [departDate, setDepartDate] = useState(DEPART_DATE);
   const [returnDate, setReturnDate] = useState(RETURN_DATE);
   const [travelers, setTravelers] = useState(2);
+  const [oneWay, setOneWay] = useState(false);
+  const isOneWay = currentTab === 'flights' && oneWay;
   const [dispatch, setDispatch] = useState<SearchDispatch | null>(null);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -122,7 +124,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         cleanOrigin,
         cleanDest,
         departDate,
-        returnDate,
+        isOneWay ? '' : returnDate,
         travelers,
       );
       const hotellookEnabled = isPartnerEnabled('hotellook');
@@ -133,7 +135,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         dispatch: {
           tab: 'flights',
           title: `${cleanOrigin} to ${cleanDest} · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
-          subtitle: `Depart ${departDate}${returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
+          subtitle: `Depart ${departDate}${!isOneWay && returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
           primaryPartner: 'aviasales',
           primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
           ...(hotellookEnabled
@@ -346,6 +348,32 @@ export function HeroSearch({ config }: HeroSearchProps) {
             </div>
 
             <form onSubmit={handleSearch} className="p-4 sm:p-5">
+              {currentTab === 'flights' && (
+                <fieldset className="flex gap-6 mb-3">
+                  <legend className="sr-only">Trip type</legend>
+                  {[
+                    { label: 'Return', value: false },
+                    { label: 'One way', value: true },
+                  ].map((option) => (
+                    <label
+                      key={option.label}
+                      className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 text-sm font-medium text-slate-800 cursor-pointer"
+                    >
+                      <input
+                        type="radio"
+                        name="trip-type"
+                        checked={oneWay === option.value}
+                        onChange={() => {
+                          setOneWay(option.value);
+                          setDispatch(null);
+                        }}
+                        className="w-4 h-4 accent-brand"
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </fieldset>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
                 {currentTab === 'flights' ? (
                   <>
@@ -431,9 +459,10 @@ export function HeroSearch({ config }: HeroSearchProps) {
                   <input
                     id="return-date"
                     type="date"
-                    value={returnDate}
+                    value={isOneWay ? '' : returnDate}
+                    disabled={isOneWay}
                     onChange={(e) => setReturnDate(e.target.value)}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
 
