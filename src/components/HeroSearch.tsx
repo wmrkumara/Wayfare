@@ -204,7 +204,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     const esimEnabled = isPartnerEnabled('airalo');
     if (carsEnabled) {
       const rawCar = `https://www.economybookings.com/`;
-      const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
+      const rawEsim = 'https://www.airalo.com';
       return {
         error: null,
         dispatch: {
@@ -227,7 +227,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
     }
 
     if (esimEnabled) {
-      const rawEsim = `https://www.airalo.com/search?q=${encodeURIComponent(cleanCity)}`;
+      const rawEsim = 'https://www.airalo.com';
       return {
         error: null,
         dispatch: {

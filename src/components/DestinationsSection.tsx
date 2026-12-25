@@ -84,8 +84,6 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
                 <span className="font-mono">{featured.airportCode}</span>
                 <span aria-hidden="true">·</span>
                 <span>Best: {featured.bestMonths}</span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">~${featured.dailyBudgetUsd}/day</span>
               </div>
 
               <h3 className="font-display text-2xl sm:text-3xl font-medium text-slate-900 leading-tight mb-3">
@@ -134,7 +132,7 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
                   </div>
                   <div className="sm:col-span-7 p-5 flex flex-col">
                     <p className="text-xs text-slate-500 mb-1.5 tabular-nums">
-                      {guide.region} · <span className="font-mono">{guide.airportCode}</span> · ~${guide.dailyBudgetUsd}/day
+                      {guide.region} · <span className="font-mono">{guide.airportCode}</span>
                     </p>
                     <h3 className="font-display text-xl font-medium text-slate-900 leading-snug mb-2">
                       {guide.name}

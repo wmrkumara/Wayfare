@@ -167,7 +167,7 @@ export function Footer({
                 Independent travel curation connecting you directly to trusted providers for {categoryPhrase}.
               </p>
               <p className="text-xs text-slate-400 pt-1">
-                Editorial picks updated seasonally · Worldwide routes
+                Travel guides for Canadians · Worldwide routes
               </p>
             </div>
 

@@ -31,7 +31,7 @@ function buildFaqItems(): FaqItem[] {
       id: 'faq-timing',
       question: 'When is the best time to book international flights?',
       answer:
-        'For most European and Asian routes, booking 6 to 10 weeks in advance for shoulder-season travel (March through May or September through November) typically balances lower airfares with quieter destinations.',
+        "Expedia's 2026 report found international trips booked 15 to 30 days ahead saved the most on average compared with about six months ahead. These are averages, so start checking much earlier for holidays and busy dates.",
     },
     {
       id: 'faq-pricing',
