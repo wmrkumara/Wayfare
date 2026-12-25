@@ -5,7 +5,6 @@ import type { AffiliateConfig, DealCategory, PartnerId } from '../types';
 import {
   buildTravelpayoutsUrl,
   formatCategoryPhrase,
-  getEnabledPartners,
   isPartnerEnabled,
 } from '../data/travelData';
 
@@ -14,8 +13,6 @@ interface FooterProps {
   onSelectCategory: (category: DealCategory | 'all') => void;
   onOpenSaved: () => void;
 }
-
-type InfoModalId = 'about' | 'disclosure' | 'privacy' | 'terms';
 
 interface RouteLink {
   label: string;
@@ -76,54 +73,17 @@ const POPULAR_ROUTES: RouteLink[] = [
   },
 ];
 
-function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: string[] }> {
-  const phrase = formatCategoryPhrase(true);
-  const onlyFlights =
-    getEnabledPartners().length === 1 && isPartnerEnabled('aviasales');
-
-  return {
-    about: {
-      title: 'About QuickyFlight',
-      paragraphs: [
-        onlyFlights
-          ? 'QuickyFlight is an independent flight discovery guide curated to help travelers compare international airfares and seasonal routes without clutter.'
-          : `QuickyFlight is an independent travel discovery guide curated to help travelers compare ${phrase} without clutter.`,
-        'We focus on shoulder-season routes and direct handoffs to trusted booking providers so you always complete your reservation with full fare, baggage, and cancellation visibility.',
-      ],
-    },
-    disclosure: {
-      title: 'Affiliate Disclosure',
-      paragraphs: [
-        onlyFlights
-          ? 'Some links on QuickyFlight are partner links. When you click through and complete a flight booking, QuickyFlight may earn a small referral commission at zero extra cost to you.'
-          : `Some links on QuickyFlight are partner links. When you click through and complete a booking covering ${phrase}, QuickyFlight may earn a small referral commission at zero extra cost to you.`,
-        'Editorial picks and destination guides are organized around route value, seasonality, and traveler utility. Final prices, taxes, and booking policies are always controlled by the destination provider.',
-      ],
-    },
-    privacy: {
-      title: 'Privacy Policy',
-      paragraphs: [
-        'QuickyFlight stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
-        'If you accept, we use Google Analytics cookies to count visits and see which parts of the site are used. If you decline, Google Analytics is not loaded.',
-        'This site does not ask for your email address. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
-      ],
-    },
-    terms: {
-      title: 'Terms of Use',
-      paragraphs: [
-        'QuickyFlight provides informational travel planning content and comparison links. We do not issue airline tickets or process travel payments directly.',
-        'Live availability, ticket pricing, baggage rules, and cancellation windows are always confirmed directly on the partner checkout page.',
-      ],
-    },
-  };
-}
+const TERMS = [
+  'QuickyFlight provides informational travel planning content and comparison links. We do not issue airline tickets or process travel payments directly.',
+  'Live availability, ticket pricing, baggage rules, and cancellation windows are always confirmed directly on the partner checkout page.',
+];
 
 export function Footer({
   config,
   onSelectCategory,
   onOpenSaved,
 }: FooterProps) {
-  const [activeInfo, setActiveInfo] = useState<InfoModalId | null>(null);
+  const [showTerms, setShowTerms] = useState(false);
 
   const visibleRoutes = POPULAR_ROUTES.filter((route) =>
     isPartnerEnabled(route.partnerId),
@@ -135,16 +95,15 @@ export function Footer({
   const transfersEnabled = isPartnerEnabled('kiwitaxi');
   const esimEnabled = isPartnerEnabled('airalo');
   const categoryPhrase = formatCategoryPhrase(true);
-  const infoModals = buildInfoModals();
 
   useEffect(() => {
-    if (!activeInfo) return;
+    if (!showTerms) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveInfo(null);
+      if (e.key === 'Escape') setShowTerms(false);
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [activeInfo]);
+  }, [showTerms]);
 
   const handleJumpCategory = (category: DealCategory | 'all') => {
     onSelectCategory(category);
@@ -319,35 +278,23 @@ export function Footer({
                   </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveInfo('about')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
+                  <a href="/about/" className="hover:text-white transition-colors">
                     About QuickyFlight
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveInfo('disclosure')}
-                    className="hover:text-white transition-colors cursor-pointer text-left"
-                  >
+                  <a href="/affiliate-disclosure/" className="hover:text-white transition-colors">
                     Affiliate Disclosure
-                  </button>
+                  </a>
                 </li>
                 <li className="flex items-center gap-3 pt-0.5 text-slate-400">
-                  <button
-                    type="button"
-                    onClick={() => setActiveInfo('privacy')}
-                    className="hover:text-white transition-colors cursor-pointer"
-                  >
+                  <a href="/privacy/" className="hover:text-white transition-colors">
                     Privacy
-                  </button>
+                  </a>
                   <span aria-hidden="true">·</span>
                   <button
                     type="button"
-                    onClick={() => setActiveInfo('terms')}
+                    onClick={() => setShowTerms(true)}
                     className="hover:text-white transition-colors cursor-pointer"
                   >
                     Terms
@@ -372,7 +319,7 @@ export function Footer({
         </div>
       </footer>
 
-      {activeInfo && (
+      {showTerms && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
@@ -381,7 +328,7 @@ export function Footer({
         >
           <div
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
-            onClick={() => setActiveInfo(null)}
+            onClick={() => setShowTerms(false)}
             aria-hidden="true"
           />
           <div className="relative z-10 w-full max-w-lg bg-white rounded-xl shadow-2xl p-6 sm:p-7 space-y-4">
@@ -390,11 +337,11 @@ export function Footer({
                 id="footer-info-title"
                 className="font-display text-2xl font-medium text-slate-900"
               >
-                {infoModals[activeInfo].title}
+                Terms of Use
               </h2>
               <button
                 type="button"
-                onClick={() => setActiveInfo(null)}
+                onClick={() => setShowTerms(false)}
                 aria-label="Close dialog"
                 className="p-1.5 -m-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               >
@@ -402,14 +349,14 @@ export function Footer({
               </button>
             </div>
             <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
-              {infoModals[activeInfo].paragraphs.map((paragraph) => (
+              {TERMS.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
-                onClick={() => setActiveInfo(null)}
+                onClick={() => setShowTerms(false)}
                 className="px-4 py-2 text-sm font-medium text-white bg-brand hover:bg-brand-dark rounded-md transition-colors cursor-pointer"
               >
                 Close

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | QuickyFlight</title>
+<meta name="description" content="What information QuickyFlight and its partners collect when you use this website, and the choices you have.">
+<link rel="canonical" href="https://quickyflight.com/privacy/">
+<meta property="og:title" content="Privacy policy | QuickyFlight">
+<meta property="og:description" content="What information QuickyFlight and its partners collect when you use this website, and the choices you have.">
+<meta property="og:url" content="https://quickyflight.com/privacy/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/blog/blog.css">
+<script src="/analytics.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">QuickyFlight</a><nav><a href="/">Search trips</a><a href="/blog/">Travel guides</a></nav></header>
+<main>
+<article>
+<h1>Privacy policy</h1>
+<p class="meta">Last updated December 26, 2026</p>
+<p><strong>Short version:</strong> you do not need an account, and we do not ask for your name, email or payment details. Google Analytics runs only if you accept it. A partner tool called Travelpayouts Drive runs on our home page and travel guides when they open.</p>
+<h2>Saved trips</h2>
+<p>If you save a trip, the list stays in your own browser. It is not sent to us. You can remove it by clearing this site's data in your browser.</p>
+<h2>Flight searches</h2>
+<p>When you press Search Deals, your cities, dates and number of travellers are put in the link that opens our partner's website. If you accepted Google Analytics, we also count the search and its two airports.</p>
+<h2>Google Analytics</h2>
+<p>If you accept, Google Analytics uses cookies to help us count visits, see which pages are used, and count searches and clicks on partner links. If you decline, it is not loaded. Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</p>
+<p><button type="button" class="btn" id="change-choice">Change my analytics choice</button></p>
+<h2>Travelpayouts Drive</h2>
+<p>We use Travelpayouts to earn commission from partner links. Its Drive tool starts when you open our home page or a travel guide. It does not wait for a choice in our cookie message, and it has no opt-out button of its own. It does not run on this page.</p>
+<p>According to Travelpayouts, Drive processes:</p>
+<ul><li>your IP address, approximate location, browser, language, screen size and device time</li>
+<li>the page you are on and the page you came from</li>
+<li>scrolling, clicks on links and offers you view</li>
+<li>a session number kept in a cookie called <code>am_user_session</code>, which lasts 30 minutes and is extended while the page is open</li>
+<li>Google Analytics identifiers, if you accepted Google Analytics</li></ul>
+<p>Drive can also show or open partner offers. If it does, it uses cookies with names starting with <code>bb</code>, kept for up to 30 days, to limit how often this happens.</p>
+<p>Travelpayouts says Drive is not designed to collect your name, email, phone number or payment details, and that Drive data is stored in the United States. The company behind it is Go Travel Un Limited, based in Hong Kong. Read the <a href="https://support.travelpayouts.com/hc/en-us/articles/42058019787794" rel="noopener">Travelpayouts tools privacy policy</a>, or write to support@travelpayouts.com about data it holds.</p>
+<p>To limit this, you can block or delete cookies in your browser settings, or use a browser or add-on that blocks trackers.</p>
+<h2>When you click a partner link</h2>
+<p>Travelpayouts and the partner receive your IP address, browser details and the page you came from. They may set cookies so a booking can be credited to us, usually for 30 days. The partner's own privacy policy applies on its website.</p>
+<h2>Hosting and fonts</h2>
+<p>This website is hosted on GitHub Pages. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">GitHub logs visitors' IP addresses for security</a>. Our home page loads its fonts from Google, so Google receives your IP address when that page opens.</p>
+<h2>Changes</h2>
+<p>If we change how this site uses information, we will update this page and the date at the top.</p>
+<script>
+document.getElementById('change-choice').addEventListener('click', function () {
+  try { localStorage.removeItem('qf_analytics_consent'); } catch (e) {}
+  document.cookie.split(';').forEach(function (c) {
+    var name = c.split('=')[0].trim();
+    if (name.indexOf('_ga') !== 0) return;
+    ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+      document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+    });
+  });
+  location.reload();
+});
+</script>
+</article>
+</main>
+<footer><p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a></p></footer>
+</body>
+</html>
