@@ -103,6 +103,7 @@ function buildInfoModals(): Record<InfoModalId, { title: string; paragraphs: str
       title: 'Privacy Policy',
       paragraphs: [
         'QuickyFlight stores your Saved Trips list locally inside your own browser so you can compare saved routes across visits without creating an account.',
+        'If you accept, we use Google Analytics cookies to count visits and see which parts of the site are used. If you decline, Google Analytics is not loaded.',
         'This site does not ask for your email address. When you click an outbound booking link, the destination travel provider applies its own privacy and cookie policy.',
       ],
     },
