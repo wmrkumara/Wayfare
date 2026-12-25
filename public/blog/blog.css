@@ -5,3 +5,4 @@ main{max-width:720px;margin:0 auto;padding:24px 18px}h1{line-height:1.25;color:#
 .btn{display:inline-block;background:#ffc940;color:#072c52;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none}.cta{margin-top:30px}
 .card{display:block;background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:4px 18px;text-decoration:none;color:inherit}
 footer{max-width:720px;margin:0 auto;padding:10px 18px 90px;font-size:13px;color:#5b6777}
+.card{margin-bottom:14px}
