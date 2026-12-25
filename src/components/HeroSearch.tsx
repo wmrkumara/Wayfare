@@ -463,6 +463,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     href={liveSearch.dispatch?.primaryUrl ?? '#search'}
                     target={liveSearch.dispatch ? '_blank' : undefined}
                     rel={liveSearch.dispatch ? 'noopener noreferrer sponsored' : undefined}
+                    data-qf-search
                     onClick={handleSearchClick}
                     className="w-full h-11 px-5 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
                   >

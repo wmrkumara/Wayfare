@@ -31,3 +31,30 @@
           document.body.appendChild(box);
         });
       })();
+
+// Count flight searches and partner link clicks. Sends nothing unless the visitor accepted (no gtag otherwise).
+(function () {
+  var PARTNERS = { '4114': 'Aviasales', '4115': 'Hotellook', '4110': 'Klook', '2018': 'Economybookings', '647': 'Kiwitaxi', '8310': 'Airalo' };
+  function track(e) {
+    if ((e.type === 'auxclick' && e.button !== 1) || !window.gtag) return;
+    // Travelpayouts Drive can rewrite tp.media links to its own domain, so match on our partner ID.
+    var link = e.target.closest && e.target.closest('a[href*="marker=248288"]');
+    if (!link) return;
+    var query = new URL(link.href).searchParams;
+    var route = (query.get('u') || '').match(/aviasales\.com\/search\/([A-Z]{3})\d{4}([A-Z]{3})/);
+    var area = link.closest('section[id], section[aria-labelledby], footer, article');
+    var data = {
+      partner: PARTNERS[query.get('p')] || query.get('p'),
+      placement: area ? area.id || area.getAttribute('aria-labelledby') || area.tagName.toLowerCase() : 'other',
+      link_text: (link.textContent || '').trim().slice(0, 100)
+    };
+    if (route) { data.origin = route[1]; data.destination = route[2]; }
+    window.gtag('event', 'partner_click', data);
+    if (route && link.hasAttribute('data-qf-search')) {
+      window.gtag('event', 'flight_search', { origin: route[1], destination: route[2] });
+    }
+  }
+  // Capture phase: the partner script may stop the event before it reaches the document.
+  window.addEventListener('click', track, true);
+  window.addEventListener('auxclick', track, true);
+})();
