@@ -9,6 +9,7 @@ import {
 import { Header } from './components/Header';
 import { HeroSearch } from './components/HeroSearch';
 import { PopularRoutes } from './components/PopularRoutes';
+import { SeasonPicks, ThinkAgain } from './components/TravelIdeas';
 import { HowItWorks } from './components/HowItWorks';
 import { DealsSection } from './components/DealsSection';
 import { DestinationsSection } from './components/DestinationsSection';
@@ -74,6 +75,8 @@ export default function App() {
 
         <PopularRoutes config={config} />
 
+        <SeasonPicks config={config} />
+
         <HowItWorks />
 
         <DealsSection
@@ -85,6 +88,8 @@ export default function App() {
           onSelectDeal={setSelectedDeal}
           config={config}
         />
+
+        <ThinkAgain config={config} />
 
         <DestinationsSection guides={DESTINATION_GUIDES} config={config} />
 

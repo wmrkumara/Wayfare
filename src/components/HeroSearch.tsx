@@ -295,10 +295,10 @@ export function HeroSearch({ config }: HeroSearchProps) {
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 pb-12 lg:pb-16">
           <div className="max-w-2xl mb-8 lg:mb-10">
             <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
-              Find international flights <span className="block text-sun">from Canada</span>
+              Flights from Canada <span className="block text-sun">to see family</span>
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              Compare {categoryPhrase} from travel partners.
+              Going home or visiting relatives? Compare {categoryPhrase} from travel partners.
             </p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm text-white/90">
               <li>✓ Trusted travel partners</li>
