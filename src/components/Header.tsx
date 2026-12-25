@@ -53,6 +53,12 @@ export function Header({ savedCount, onOpenSaved }: HeaderProps) {
           >
             FAQ
           </a>
+          <a
+            href="/blog/"
+            className="hover:text-brand transition-colors duration-150 whitespace-nowrap shrink-0 border-b-2 border-transparent hover:border-brand py-1.5"
+          >
+            Blog
+          </a>
         </nav>
 
         <button
