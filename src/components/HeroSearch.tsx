@@ -20,6 +20,7 @@ import {
   isPartnerEnabled,
   PARTNER_PROGRAMS,
 } from '../data/travelData';
+import { DEPART_DATE, RETURN_DATE } from '../data/tripDates';
 import { SafeImage } from './SafeImage';
 import heroImg from '../assets/images/hero_rockies.jpg';
 
@@ -94,8 +95,8 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const [origin, setOrigin] = useState('YYZ');
   const [destination, setDestination] = useState('LHR');
   const [cityQuery, setCityQuery] = useState('Banff');
-  const [departDate, setDepartDate] = useState('2027-05-12');
-  const [returnDate, setReturnDate] = useState('2027-05-19');
+  const [departDate, setDepartDate] = useState(DEPART_DATE);
+  const [returnDate, setReturnDate] = useState(RETURN_DATE);
   const [travelers, setTravelers] = useState(2);
   const [dispatch, setDispatch] = useState<SearchDispatch | null>(null);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
@@ -294,7 +295,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
         <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 pb-12 lg:pb-16">
           <div className="max-w-2xl mb-8 lg:mb-10">
             <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
-              Plan your next trip <span className="block text-sun">from Canada</span>
+              Find international flights <span className="block text-sun">from Canada</span>
             </h1>
             <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
               Compare {categoryPhrase} from travel partners.
@@ -362,7 +363,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                         maxLength={3}
                         value={origin}
                         onChange={(e) => setOrigin(e.target.value.toUpperCase())}
-                        placeholder="JFK"
+                        placeholder="YYZ"
                         className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm font-mono uppercase text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                       />
                     </div>

@@ -1,16 +1,17 @@
 import { ArrowRight, Bus, Car, Compass, Plane, Smartphone } from 'lucide-react';
 import type { AffiliateConfig, PartnerId } from '../types';
 import { buildTravelpayoutsUrl, isPartnerEnabled } from '../data/travelData';
+import { flightSearchUrl } from '../data/tripDates';
 import torontoImg from '../assets/images/route_toronto.jpg';
 import parisImg from '../assets/images/route_paris.jpg';
 import barcelonaImg from '../assets/images/route_barcelona.jpg';
 import tokyoImg from '../assets/images/route_tokyo.jpg';
 
 const ROUTES = [
-  { name: 'Toronto to London', code: 'YYZ1205LHR19051', image: torontoImg },
-  { name: 'New York to Paris', code: 'JFK1205CDG19051', image: parisImg },
-  { name: 'London to Barcelona', code: 'LHR1205BCN19051', image: barcelonaImg },
-  { name: 'Sydney to Tokyo', code: 'SYD1205HND19051', image: tokyoImg },
+  { name: 'Toronto to London', url: flightSearchUrl('YYZ', 'LHR'), image: torontoImg },
+  { name: 'Vancouver to Tokyo', url: flightSearchUrl('YVR', 'HND'), image: tokyoImg },
+  { name: 'Montreal to Paris', url: flightSearchUrl('YUL', 'CDG'), image: parisImg },
+  { name: 'Toronto to Barcelona', url: flightSearchUrl('YYZ', 'BCN'), image: barcelonaImg },
 ];
 
 const SERVICES: { partner: PartnerId; title: string; text: string; Icon: typeof Plane }[] = [
@@ -30,13 +31,13 @@ export function PopularRoutes({ config }: { config: AffiliateConfig }) {
         Popular routes
       </h2>
       <p className="text-sm text-slate-600 mb-5">
-        Flight searches from Canada and beyond. Partner links.
+        Return flight searches from Toronto, Vancouver and Montreal. Partner links.
       </p>
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {ROUTES.map((route) => (
-          <li key={route.code}>
+          <li key={route.name}>
             <a
-              href={buildTravelpayoutsUrl('aviasales', `https://www.aviasales.com/search/${route.code}`, config)}
+              href={buildTravelpayoutsUrl('aviasales', route.url, config)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="group block h-full rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"

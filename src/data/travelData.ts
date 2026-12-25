@@ -6,6 +6,7 @@ import type {
   PartnerProgram,
   TravelDeal,
 } from '../types';
+import { flightSearchUrl } from './tripDates';
 import heroAmalfiImg from '../assets/images/hero_amalfi_coast_1798029135406.jpg';
 import lisbonTramImg from '../assets/images/deal_lisbon_tram_1798029136159.jpg';
 import kyotoDawnImg from '../assets/images/deal_kyoto_bamboo_1798029135522.jpg';
@@ -118,6 +119,8 @@ export function formatCategoryPhrase(lowercase = true): string {
 
 export const AIRPORT_SUGGESTIONS: AirportSuggestion[] = [
   { code: 'YYZ', city: 'Toronto', country: 'Canada' },
+  { code: 'YVR', city: 'Vancouver', country: 'Canada' },
+  { code: 'YUL', city: 'Montreal', country: 'Canada' },
   { code: 'SYD', city: 'Sydney', country: 'Australia' },
   { code: 'DXB', city: 'Dubai', country: 'United Arab Emirates' },
   { code: 'CMB', city: 'Colombo', country: 'Sri Lanka' },
@@ -158,7 +161,7 @@ export const TRAVEL_DEALS: TravelDeal[] = [
       'Check the dates and departure city before booking',
       'Sintra is an easy day trip by train',
     ],
-    targetPath: 'https://www.aviasales.com/search/JFK1205LIS19051',
+    targetPath: flightSearchUrl('YYZ', 'LIS'),
   },
   {
     id: 'santorini-caldera-stay',
@@ -297,7 +300,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     imageUrl: heroAmalfiImg,
     imageAlt: 'Aerial editorial view of the Amalfi Coast cliffs and calm blue sea at golden hour',
     featured: true,
-    flightPath: 'https://www.aviasales.com/search/JFK1505NAP22051',
+    flightPath: flightSearchUrl('YYZ', 'NAP'),
     stayPath: 'https://search.hotellook.com/?destination=Amalfi',
     tourPath: 'https://www.klook.com/search/result/?query=Amalfi%20Coast',
   },
@@ -314,7 +317,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     imageUrl: kyotoDawnImg,
     imageAlt: 'Traditional wooden machiya lane in Kyoto Higashiyama at dawn',
     featured: false,
-    flightPath: 'https://www.aviasales.com/search/JFK1011KIX20111',
+    flightPath: flightSearchUrl('YYZ', 'KIX'),
     stayPath: 'https://search.hotellook.com/?destination=Kyoto',
     tourPath: 'https://www.klook.com/search/result/?query=Kyoto',
   },
@@ -331,7 +334,7 @@ export const DESTINATION_GUIDES: DestinationGuide[] = [
     imageUrl: reykjavikCoastImg,
     imageAlt: 'Iceland volcanic black sand beach and sea stacks at twilight',
     featured: false,
-    flightPath: 'https://www.aviasales.com/search/JFK0109KEF08091',
+    flightPath: flightSearchUrl('YYZ', 'KEF'),
     stayPath: 'https://search.hotellook.com/?destination=Reykjavik',
     tourPath: 'https://www.klook.com/search/result/?query=Reykjavik',
   },
@@ -400,7 +403,7 @@ export function buildAviasalesSearchUrl(
   returnDate: string,
   travelers: number,
 ): string {
-  const origin = (originCode.trim().toUpperCase().slice(0, 3) || 'JFK').replace(/[^A-Z]/g, 'X');
+  const origin = (originCode.trim().toUpperCase().slice(0, 3) || 'YYZ').replace(/[^A-Z]/g, 'X');
   const dest = (destCode.trim().toUpperCase().slice(0, 3) || 'LIS').replace(/[^A-Z]/g, 'X');
   const dep = formatShortDate(departDate);
   const ret = returnDate ? formatShortDate(returnDate) : '';

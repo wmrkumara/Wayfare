@@ -9,6 +9,7 @@ import {
 import { Header } from './components/Header';
 import { HeroSearch } from './components/HeroSearch';
 import { PopularRoutes } from './components/PopularRoutes';
+import { HowItWorks } from './components/HowItWorks';
 import { DealsSection } from './components/DealsSection';
 import { DestinationsSection } from './components/DestinationsSection';
 import { DealDetailDrawer } from './components/DealDetailDrawer';
@@ -72,6 +73,8 @@ export default function App() {
         <HeroSearch config={config} />
 
         <PopularRoutes config={config} />
+
+        <HowItWorks />
 
         <DealsSection
           deals={TRAVEL_DEALS}

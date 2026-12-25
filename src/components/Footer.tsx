@@ -1,3 +1,4 @@
+import { flightSearchUrl } from '../data/tripDates';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { AffiliateConfig, DealCategory, PartnerId } from '../types';
@@ -26,37 +27,37 @@ const POPULAR_ROUTES: RouteLink[] = [
   {
     label: 'Toronto to London Flights',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/YYZ1205LHR19051',
+    targetUrl: flightSearchUrl('YYZ', 'LHR'),
   },
   {
-    label: 'New York to Paris Flights',
+    label: 'Montreal to Paris Flights',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/JFK1205CDG19051',
+    targetUrl: flightSearchUrl('YUL', 'CDG'),
   },
   {
-    label: 'London to Barcelona Flights',
+    label: 'Toronto to Barcelona Flights',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/LHR1205BCN19051',
+    targetUrl: flightSearchUrl('YYZ', 'BCN'),
   },
   {
-    label: 'Sydney to Tokyo Flights',
+    label: 'Vancouver to Tokyo Flights',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/SYD1205HND19051',
+    targetUrl: flightSearchUrl('YVR', 'HND'),
   },
   {
     label: 'Cheap Flights to Lisbon',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/JFK1205LIS19051',
+    targetUrl: flightSearchUrl('YYZ', 'LIS'),
   },
   {
     label: 'Flights to Kyoto & Osaka',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/JFK1011KIX20111',
+    targetUrl: flightSearchUrl('YYZ', 'KIX'),
   },
   {
     label: 'Flights to Reykjavik (KEF)',
     partnerId: 'aviasales',
-    targetUrl: 'https://www.aviasales.com/search/JFK0109KEF08091',
+    targetUrl: flightSearchUrl('YYZ', 'KEF'),
   },
   {
     label: 'Amalfi Coast Stays',
