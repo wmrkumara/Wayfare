@@ -360,7 +360,7 @@ export function Footer({
           {/* Concise SEO summary & legal disclosure */}
           <div className="pt-8 space-y-4">
             <p className="text-xs text-slate-400 leading-relaxed max-w-4xl">
-              QuickyFlight helps independent travelers compare live {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
+              QuickyFlight helps independent travelers compare {categoryPhrase} across Europe, Asia, and the North Atlantic. All reservations are completed directly with trusted partner providers.
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
               <p>
