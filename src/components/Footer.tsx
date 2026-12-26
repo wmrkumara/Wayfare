@@ -284,6 +284,7 @@ export function Footer({
                     About QuickyFlight
                   </a>
                 </li>
+                <li>Contact: coming soon</li>
                 <li>
                   <a href="/affiliate-disclosure/" className="hover:text-white transition-colors">
                     Affiliate Disclosure

@@ -2,10 +2,10 @@ import { ArrowRight, Bus, Car, Compass, Plane, Smartphone } from 'lucide-react';
 import type { AffiliateConfig, PartnerId } from '../types';
 import { buildTravelpayoutsUrl, isPartnerEnabled } from '../data/travelData';
 import { flightSearchUrl } from '../data/tripDates';
-import torontoImg from '../assets/images/route_toronto.jpg';
-import parisImg from '../assets/images/route_paris.jpg';
-import barcelonaImg from '../assets/images/route_barcelona.jpg';
-import tokyoImg from '../assets/images/route_tokyo.jpg';
+import torontoImg from '../assets/images/route_toronto.webp';
+import parisImg from '../assets/images/route_paris.webp';
+import barcelonaImg from '../assets/images/route_barcelona.webp';
+import tokyoImg from '../assets/images/route_tokyo.webp';
 
 const ROUTES = [
   { name: 'Toronto to London', code: 'yyzlhr', url: flightSearchUrl('YYZ', 'LHR'), image: torontoImg },
@@ -26,20 +26,13 @@ export function PopularRoutes({ config }: { config: AffiliateConfig }) {
   if (!isPartnerEnabled('aviasales')) return null;
   return (
     <>
-    <section className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-12" aria-labelledby="routes-title">
-      <h2 id="routes-title" className="font-display text-3xl font-semibold text-brand mb-1">
+    <section className="max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-5 sm:pt-7" aria-labelledby="routes-title">
+      <h2 id="routes-title" className="font-display text-2xl sm:text-3xl font-semibold text-brand mb-1">
         Popular routes
       </h2>
-      <p className="text-sm text-slate-600 mb-5">
+      <p className="text-sm text-slate-600 mb-3">
         Return flight searches from Toronto, Vancouver and Montreal. Partner links.
       </p>
-      <a
-        href="/blog/toronto-to-delhi-flights/"
-        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-mist p-4 mb-4 text-sm sm:text-base font-semibold text-brand hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-      >
-        Visiting family in India? Read our Toronto to Delhi guide
-        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-      </a>
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {ROUTES.map((route) => (
           <li key={route.name}>
@@ -47,17 +40,27 @@ export function PopularRoutes({ config }: { config: AffiliateConfig }) {
               href={buildTravelpayoutsUrl('aviasales', route.url, config, `home_route_${route.code}`)}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="group block h-full rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="group flex flex-col h-full rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <img src={route.image} alt="" loading="lazy" className="w-full aspect-[3/1] object-cover" />
-              <span className="flex items-center justify-between gap-2 p-3">
+              <span className="flex flex-col gap-2 p-3">
                 <span className="text-sm sm:text-base font-semibold text-brand">{route.name}</span>
-                <ArrowRight className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+                <span className="mt-auto inline-flex items-center justify-center gap-1.5 h-11 rounded-md bg-brand group-hover:bg-brand-dark text-white text-sm font-semibold">
+                  Check flights
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </span>
               </span>
             </a>
           </li>
         ))}
       </ul>
+      <a
+        href="/blog/toronto-to-delhi-flights/"
+        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-mist p-4 mt-4 text-sm sm:text-base font-semibold text-brand hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        Visiting family in India? Read our Toronto to Delhi guide
+        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+      </a>
     </section>
     <div className="bg-mist border-y border-slate-200/80 mt-10">
       <ul className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 lg:grid-cols-5 gap-5">

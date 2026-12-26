@@ -6,6 +6,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  eager?: boolean;
 }
 
 export function SafeImage({
@@ -13,6 +14,7 @@ export function SafeImage({
   alt,
   className = 'w-full h-full object-cover',
   fallbackLabel,
+  eager = false,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -36,6 +38,9 @@ export function SafeImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : 'auto'}
+      decoding="async"
       onError={() => setHasError(true)}
       className={className}
     />

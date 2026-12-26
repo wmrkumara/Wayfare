@@ -6,12 +6,12 @@ import type {
   TravelDeal,
 } from '../types';
 import { flightSearchUrl } from './tripDates';
-import heroAmalfiImg from '../assets/images/hero_amalfi_coast_1798029135406.jpg';
-import lisbonTramImg from '../assets/images/deal_lisbon_tram_1798029136159.jpg';
-import kyotoDawnImg from '../assets/images/deal_kyoto_bamboo_1798029135522.jpg';
-import reykjavikCoastImg from '../assets/images/deal_reykjavik_coast_1798029136169.jpg';
-import santoriniSuiteImg from '../assets/images/deal_santorini_suite_1798029137042.jpg';
-import swissAlpsImg from '../assets/images/deal_swiss_alps_1798029138340.jpg';
+import heroAmalfiImg from '../assets/images/hero_amalfi_coast_1798029135406.webp';
+import lisbonTramImg from '../assets/images/deal_lisbon_tram_1798029136159.webp';
+import kyotoDawnImg from '../assets/images/deal_kyoto_bamboo_1798029135522.webp';
+import reykjavikCoastImg from '../assets/images/deal_reykjavik_coast_1798029136169.webp';
+import santoriniSuiteImg from '../assets/images/deal_santorini_suite_1798029137042.webp';
+import swissAlpsImg from '../assets/images/deal_swiss_alps_1798029138340.webp';
 
 export const HERO_IMAGE_URL = heroAmalfiImg;
 

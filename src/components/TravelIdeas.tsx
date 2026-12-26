@@ -73,8 +73,9 @@ function IdeaList({ ideas, config, columns, placement }: { ideas: Idea[]; config
           >
             <span className="font-display text-lg font-semibold text-brand">{idea.title}</span>
             <span className="text-sm text-slate-600 mt-1 mb-3">{idea.text}</span>
-            <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand">
-              Flights from Toronto
+            <span className="text-xs text-slate-600 mb-2">From Toronto</span>
+            <span className="mt-auto inline-flex items-center justify-center gap-1.5 h-11 rounded-md bg-brand text-white text-sm font-semibold">
+              Check flights
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </span>
           </a>

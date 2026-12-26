@@ -22,7 +22,7 @@ import {
 } from '../data/travelData';
 import { checkDates, DEPART_DATE, firstDate, lastDate, RETURN_DATE } from '../data/tripDates';
 import { SafeImage } from './SafeImage';
-import heroImg from '../assets/images/hero_rockies.jpg';
+import heroImg from '../assets/images/hero_rockies.webp';
 
 interface HeroSearchProps {
   config: AffiliateConfig;
@@ -37,10 +37,10 @@ const AIRPORT_NOT_FOUND =
   'We could not find that airport. Try a large city nearby, such as Toronto or Delhi.';
 
 const FIELD_CLASS =
-  'w-full h-11 px-3 rounded-md border bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed';
+  'w-full h-12 px-3 rounded-md border bg-white text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed';
 const SEARCH_BUTTON_CLASS =
-  'w-full h-11 px-3 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand';
-const LABEL_CLASS = 'block text-xs font-medium text-slate-600 mb-1.5';
+  'w-full h-14 lg:h-12 px-3 rounded-md bg-sun hover:bg-sun-dark text-brand-dark text-base font-bold inline-flex items-center justify-center gap-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand';
+const LABEL_CLASS = 'block text-xs font-medium text-slate-600 mb-1';
 
 const ALL_SEARCH_TABS: {
   id: SearchTab;
@@ -291,7 +291,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
   const searchButtonText = (
     <>
       <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-      Search Deals
+      {currentTab === 'flights' ? 'Search flights' : 'Search'}
     </>
   );
 
@@ -313,34 +313,30 @@ export function HeroSearch({ config }: HeroSearchProps) {
 
   return (
     <section id="search" className="relative w-full">
-      <div className="relative min-h-[540px] lg:min-h-[600px] flex flex-col justify-end overflow-hidden bg-brand-dark">
+      <div className="relative overflow-hidden bg-brand-dark">
         <SafeImage
           src={heroImg}
           alt="Airplane wing over snowy mountains and a turquoise lake"
           fallbackLabel="Mountains"
+          eager
           className="absolute inset-y-0 right-0 w-full lg:w-[70%] h-full object-cover object-[45%_center] lg:object-right"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/55 lg:via-30% lg:via-brand-dark to-brand-dark/20 lg:to-60% lg:to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/75 to-brand-dark/50"
         />
 
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-20 pb-12 lg:pb-16">
-          <div className="max-w-2xl mb-8 lg:mb-10">
-            <h1 className="font-display text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.08] font-medium text-white tracking-tight [text-wrap:balance] mb-4">
-              Flights from Canada <span className="block text-sun">to see family</span>
+        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 pt-4 pb-5 sm:pt-8 sm:pb-8">
+          <div className="mb-3 sm:mb-5">
+            <h1 className="font-display text-[clamp(1.6rem,3.6vw,2.75rem)] leading-[1.12] font-medium text-white tracking-tight [text-wrap:balance]">
+              Flights from Canada <span className="text-sun">to see family</span>
             </h1>
-            <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
-              Going home or visiting relatives? Compare {categoryPhrase} from travel partners.
+            <p className="hidden sm:block text-base text-white/85 mt-2">
+              Going home or visiting relatives? Compare {categoryPhrase} from travel partners. 🍁 Made for Canadian travellers.
             </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm text-white/90">
-              <li>✓ Trusted travel partners</li>
-              <li>✓ One place to compare</li>
-              <li>🍁 Made for Canadian travellers</li>
-            </ul>
           </div>
 
-          <div className="bg-white rounded-xl shadow-xl overflow-hidden max-w-5xl">
+          <div className="bg-white rounded-xl shadow-xl overflow-hidden">
             <div
               role="tablist"
               aria-label="Search category"
@@ -380,10 +376,10 @@ export function HeroSearch({ config }: HeroSearchProps) {
             <form
               onSubmit={(e) => e.preventDefault()}
               onChange={() => setSearched(false)}
-              className="p-4 sm:p-5"
+              className="p-3 sm:p-5"
             >
               {currentTab === 'flights' && (
-                <fieldset className="flex gap-6 mb-3">
+                <fieldset className="flex gap-6 mb-1 sm:mb-3">
                   <legend className="sr-only">Trip type</legend>
                   {[
                     { label: 'Return', value: false },
@@ -405,7 +401,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                   ))}
                 </fieldset>
               )}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1.45fr_.95fr_.95fr_.9fr_1.05fr] gap-3 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1.45fr_.95fr_.95fr_.9fr_1.05fr] gap-2 sm:gap-3 items-start">
                 {currentTab === 'flights' ? (
                   <>
                     <div>
@@ -498,7 +494,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
                     id="traveler-count"
                     value={travelers}
                     onChange={(e) => setTravelers(Number(e.target.value))}
-                    className="w-full h-11 px-3 rounded-md border border-slate-300 bg-white text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                    className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white text-base sm:text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>

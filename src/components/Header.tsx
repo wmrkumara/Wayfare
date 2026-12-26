@@ -8,7 +8,7 @@ interface HeaderProps {
 export function Header({ savedCount, onOpenSaved }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-slate-200 shadow-[0_2px_14px_rgba(15,23,42,0.06)]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[64px] sm:h-[76px] flex items-center justify-between gap-8">
         <a
           href="#top"
           className="inline-flex items-center gap-2.5 font-display text-[1.375rem] sm:text-[1.75rem] font-semibold tracking-tight text-slate-950 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-md"
