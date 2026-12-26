@@ -150,11 +150,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
           title: `${airportLabel(from)} to ${airportLabel(to)} · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
           subtitle: `Depart ${departDate}${!isOneWay && returnDate ? ` · Return ${returnDate}` : ' · One way'}`,
           primaryPartner: 'aviasales',
-          primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config),
+          primaryUrl: buildTravelpayoutsUrl('aviasales', rawAviasales, config, 'home_search'),
           ...(hotellookEnabled
             ? {
                 secondaryPartner: 'hotellook' as const,
-                secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config),
+                secondaryUrl: buildTravelpayoutsUrl('hotellook', rawHotellook, config, 'home_search'),
                 secondaryLabel: 'Compare Stays on Hotellook',
               }
             : {}),
@@ -181,11 +181,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
           title: `Stays in ${cleanCity} · ${travelers} ${travelers === 1 ? 'guest' : 'guests'}`,
           subtitle: `${departDate} to ${returnDate}`,
           primaryPartner: 'hotellook',
-          primaryUrl: buildTravelpayoutsUrl('hotellook', rawStay, config),
+          primaryUrl: buildTravelpayoutsUrl('hotellook', rawStay, config, 'home_search'),
           ...(tourEnabled
             ? {
                 secondaryPartner: 'getyourguide' as const,
-                secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
+                secondaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config, 'home_search'),
                 secondaryLabel: 'Browse Local Tours',
               }
             : {}),
@@ -204,11 +204,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
           title: `Experiences in ${cleanCity}`,
           subtitle: `Guided tours, day trips, and museum passes · ${travelers} ${travelers === 1 ? 'traveller' : 'travellers'}`,
           primaryPartner: 'getyourguide',
-          primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config),
+          primaryUrl: buildTravelpayoutsUrl('getyourguide', rawTour, config, 'home_search'),
           ...(taxiEnabled
             ? {
                 secondaryPartner: 'kiwitaxi' as const,
-                secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config),
+                secondaryUrl: buildTravelpayoutsUrl('kiwitaxi', rawTaxi, config, 'home_search'),
                 secondaryLabel: 'Book Airport Transfer',
               }
             : {}),
@@ -230,11 +230,11 @@ export function HeroSearch({ config }: HeroSearchProps) {
             : `Car rentals in ${cleanCity}`,
           subtitle: `Pick up ${departDate} · Return ${returnDate}`,
           primaryPartner: 'discovercars',
-          primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config),
+          primaryUrl: buildTravelpayoutsUrl('discovercars', rawCar, config, 'home_search'),
           ...(esimEnabled
             ? {
                 secondaryPartner: 'airalo' as const,
-                secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
+                secondaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config, 'home_search'),
                 secondaryLabel: 'View Airalo eSIM Plans',
               }
             : {}),
@@ -251,7 +251,7 @@ export function HeroSearch({ config }: HeroSearchProps) {
           title: `Travel eSIMs for ${cleanCity}`,
           subtitle: 'Instant local and regional data plans',
           primaryPartner: 'airalo',
-          primaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config),
+          primaryUrl: buildTravelpayoutsUrl('airalo', rawEsim, config, 'home_search'),
         },
       };
     }

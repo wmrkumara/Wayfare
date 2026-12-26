@@ -145,6 +145,7 @@ export function Footer({
                           route.partnerId,
                           route.targetUrl,
                           config,
+                          'home_footer',
                         )}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
@@ -231,6 +232,7 @@ export function Footer({
                         'airalo',
                         'https://www.airalo.com/',
                         config,
+                        'home_footer',
                       )}
                       target="_blank"
                       rel="noopener noreferrer sponsored"

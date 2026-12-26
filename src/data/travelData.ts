@@ -332,10 +332,12 @@ export function buildTravelpayoutsUrl(
   partnerId: PartnerId,
   targetUrl: string,
   config: AffiliateConfig,
+  // Where the link sits, e.g. "home_search". Shows up as sub_id in Travelpayouts reports.
+  placement?: string,
 ): string {
   const program = PARTNER_PROGRAMS[partnerId];
   const marker = sanitizeMarker(config.marker);
-  const subId = config.subId.trim().replace(/[^a-zA-Z0-9_.-]/g, '');
+  const subId = (placement ? `${placement}_${partnerId}` : config.subId).trim().replace(/[^a-zA-Z0-9_.-]/g, '');
   const trs = config.trs.trim().replace(/[^0-9]/g, '');
 
   // If the user configured a custom Travelpayouts white-label domain for flights, route Aviasales searches there.

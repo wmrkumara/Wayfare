@@ -123,6 +123,7 @@ export function DealsSection({
               deal.partnerId,
               deal.targetPath,
               config,
+              'home_deals',
             );
 
             return (

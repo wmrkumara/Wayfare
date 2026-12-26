@@ -35,7 +35,7 @@ export function DealDetailDrawer({
   if (!deal || !isPartnerEnabled(deal.partnerId)) return null;
 
   const partner = PARTNER_PROGRAMS[deal.partnerId];
-  const partnerUrl = buildTravelpayoutsUrl(deal.partnerId, deal.targetPath, config);
+  const partnerUrl = buildTravelpayoutsUrl(deal.partnerId, deal.targetPath, config, 'home_details');
 
   return (
     <div

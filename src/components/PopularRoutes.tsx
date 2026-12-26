@@ -8,10 +8,10 @@ import barcelonaImg from '../assets/images/route_barcelona.jpg';
 import tokyoImg from '../assets/images/route_tokyo.jpg';
 
 const ROUTES = [
-  { name: 'Toronto to London', url: flightSearchUrl('YYZ', 'LHR'), image: torontoImg },
-  { name: 'Vancouver to Tokyo', url: flightSearchUrl('YVR', 'HND'), image: tokyoImg },
-  { name: 'Montreal to Paris', url: flightSearchUrl('YUL', 'CDG'), image: parisImg },
-  { name: 'Toronto to Barcelona', url: flightSearchUrl('YYZ', 'BCN'), image: barcelonaImg },
+  { name: 'Toronto to London', code: 'yyzlhr', url: flightSearchUrl('YYZ', 'LHR'), image: torontoImg },
+  { name: 'Vancouver to Tokyo', code: 'yvrhnd', url: flightSearchUrl('YVR', 'HND'), image: tokyoImg },
+  { name: 'Montreal to Paris', code: 'yulcdg', url: flightSearchUrl('YUL', 'CDG'), image: parisImg },
+  { name: 'Toronto to Barcelona', code: 'yyzbcn', url: flightSearchUrl('YYZ', 'BCN'), image: barcelonaImg },
 ];
 
 const SERVICES: { partner: PartnerId; title: string; text: string; Icon: typeof Plane }[] = [
@@ -33,11 +33,18 @@ export function PopularRoutes({ config }: { config: AffiliateConfig }) {
       <p className="text-sm text-slate-600 mb-5">
         Return flight searches from Toronto, Vancouver and Montreal. Partner links.
       </p>
+      <a
+        href="/blog/toronto-to-delhi-flights/"
+        className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-mist p-4 mb-4 text-sm sm:text-base font-semibold text-brand hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        Visiting family in India? Read our Toronto to Delhi guide
+        <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+      </a>
       <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {ROUTES.map((route) => (
           <li key={route.name}>
             <a
-              href={buildTravelpayoutsUrl('aviasales', route.url, config)}
+              href={buildTravelpayoutsUrl('aviasales', route.url, config, `home_route_${route.code}`)}
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="group block h-full rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"

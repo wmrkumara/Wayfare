@@ -23,21 +23,21 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
     if (flightsEnabled) {
       links.push({
         label: detailed ? `Flights to ${guide.airportCode}` : 'Flights',
-        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config),
+        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config, 'home_dest'),
         primary: true,
       });
     }
     if (staysEnabled) {
       links.push({
         label: detailed ? 'Compare Stays' : 'Stays',
-        url: buildTravelpayoutsUrl('hotellook', guide.stayPath, config),
+        url: buildTravelpayoutsUrl('hotellook', guide.stayPath, config, 'home_dest'),
         primary: !flightsEnabled,
       });
     }
     if (toursEnabled) {
       links.push({
         label: detailed ? 'Local Experiences' : 'Tours',
-        url: buildTravelpayoutsUrl('getyourguide', guide.tourPath, config),
+        url: buildTravelpayoutsUrl('getyourguide', guide.tourPath, config, 'home_dest'),
         primary: !flightsEnabled && !staysEnabled,
       });
     }
@@ -46,7 +46,7 @@ export function DestinationsSection({ guides, config }: DestinationsSectionProps
     if (links.length === 0) {
       links.push({
         label: `Search flights to ${guide.airportCode}`,
-        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config),
+        url: buildTravelpayoutsUrl('aviasales', guide.flightPath, config, 'home_dest'),
         primary: true,
       });
     }

@@ -103,6 +103,7 @@ export function SavedTripsDrawer({
                   deal.partnerId,
                   deal.targetPath,
                   config,
+                  'home_saved',
                 );
                 return (
                   <li key={deal.id} className="py-4 first:pt-0 last:pb-0 flex gap-4">

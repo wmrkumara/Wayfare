@@ -14,7 +14,7 @@ const SEASONS: Record<'winter' | 'spring' | 'summer' | 'autumn', { label: string
     label: 'winter',
     ideas: [
       { title: 'Colombo, Sri Lanka', text: 'Dry season on the west and south coasts.', code: 'CMB' },
-      { title: 'Dubai, UAE', text: 'Cooler months, comfortable for being outdoors.', code: 'DXB' },
+      { title: 'Kochi, India', text: 'Dry season in Kerala.', code: 'COK' },
       { title: 'Cancún, Mexico', text: 'Warm, drier weather while Canada is cold.', code: 'CUN' },
     ],
   },
@@ -60,13 +60,13 @@ function seasonOfDeparture() {
   return SEASONS.winter;
 }
 
-function IdeaList({ ideas, config, columns }: { ideas: Idea[]; config: AffiliateConfig; columns: string }) {
+function IdeaList({ ideas, config, columns, placement }: { ideas: Idea[]; config: AffiliateConfig; columns: string; placement: string }) {
   return (
     <ul className={`grid grid-cols-1 sm:grid-cols-2 ${columns} gap-4`}>
       {ideas.map((idea) => (
         <li key={idea.code}>
           <a
-            href={buildTravelpayoutsUrl('aviasales', flightSearchUrl('YYZ', idea.code), config)}
+            href={buildTravelpayoutsUrl('aviasales', flightSearchUrl('YYZ', idea.code), config, `home_${placement}_${idea.code.toLowerCase()}`)}
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="flex flex-col h-full rounded-xl border border-slate-200 bg-white p-4 hover:shadow-md transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
@@ -93,7 +93,7 @@ export function SeasonPicks({ config }: { config: AffiliateConfig }) {
         Where to go this {season.label}
       </h2>
       <p className="text-sm text-slate-600 mb-5">Ideas for trips a few weeks ahead. Partner links.</p>
-      <IdeaList ideas={season.ideas} config={config} columns="lg:grid-cols-3" />
+      <IdeaList ideas={season.ideas} config={config} columns="lg:grid-cols-3" placement="season" />
     </section>
   );
 }
@@ -108,7 +108,7 @@ export function ThinkAgain({ config }: { config: AffiliateConfig }) {
       <p className="text-sm text-slate-600 mb-5">
         Been to the famous one? Try the place next door. Partner links.
       </p>
-      <IdeaList ideas={THINK_AGAIN} config={config} columns="lg:grid-cols-4" />
+      <IdeaList ideas={THINK_AGAIN} config={config} columns="lg:grid-cols-4" placement="think" />
     </section>
   );
 }
